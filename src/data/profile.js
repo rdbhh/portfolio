@@ -1,0 +1,77 @@
+// Everything you may want to edit lives in this file.
+
+export const profile = {
+  name: 'Reda Bouich',
+  firstName: 'Reda',
+  role: 'Fullstack Developer',
+  roles: ['Fullstack Developer', 'React Developer', 'Laravel Developer'],
+  tagline:
+    'I build complete web apps, from the React interface to the Laravel API and the MySQL database behind it.',
+  // Formspree form ID, e.g. 'xyzabcde' (from https://formspree.io/f/xyzabcde). Leave empty to use the email-app fallback.
+  formspreeId: 'mwlbrooe',
+  availability: 'Open to internships',
+  cvs: [
+    { label: 'English', code: 'EN', file: '/cv/CV_Reda_Bouich_EN.pdf' },
+    { label: 'Français', code: 'FR', file: '/cv/CV_Reda_Bouich_FR.pdf' },
+  ],
+  links: {
+    email: 'redabouich1999@gmail.com',
+    whatsapp: 'https://wa.me/212607787061',
+    instagram: 'https://www.instagram.com/rdbh._/',
+    // Add yours and the buttons appear automatically:
+    github: '',
+    linkedin: '',
+  },
+}
+
+export const about = [
+  "I'm a fullstack developer who likes understanding how every layer of an app fits together: what the user clicks, how the API answers, and how the data is stored.",
+  'I study with React, Laravel, MySQL and MongoDB, and I learn fastest by building real projects. CarFinder is my biggest one so far: a car catalogue with filters, favorites and an admin panel.',
+  "I'm curious, I like clear code, and I enjoy a good joke while solving a hard problem. I'm looking for an internship where I can learn from a team and ship real features.",
+]
+
+export const stats = [
+  { value: '3', label: 'Layers connected', hint: 'React, Laravel, MySQL' },
+  { value: '32', label: 'Cars in CarFinder', hint: '8 brands' },
+  { value: '1', label: 'Full admin panel', hint: 'CRUD and uploads' },
+]
+
+export const projects = [
+  {
+    title: 'CarFinder',
+    featured: true,
+    summary:
+      'A car catalogue where you browse brands, filter and sort cars, open a detail page with specs and a price range, and save favorites. An admin panel lets you add, edit and delete cars with photo upload.',
+    highlights: [
+      'REST API in Laravel 12 with validation, filters and sorting done on the server',
+      'React 19 front end with URL-based filters, skeleton loaders and a favorites page',
+      'MySQL database with migrations and seeders, plus a protected admin area',
+    ],
+    tags: ['React', 'Vite', 'Laravel', 'MySQL', 'REST API'],
+    images: [
+      '/projects/carfinder-home.png',
+      '/projects/carfinder-detail.png',
+      '/projects/carfinder-browse.png',
+      '/projects/carfinder-admin.png',
+    ],
+    github: '',
+    live: '',
+  },
+  {
+    title: 'This Portfolio',
+    summary:
+      'The site you are looking at: a responsive single-page portfolio with smooth scrolling, scroll animations and a mobile menu.',
+    highlights: ['Built with React, Vite and Tailwind CSS', 'Fully responsive and keyboard friendly'],
+    tags: ['React', 'Tailwind CSS', 'Vite'],
+    images: [],
+    github: '',
+    live: '',
+  },
+]
+
+export const skillGroups = [
+  { title: 'Frontend', items: ['HTML', 'CSS', 'JavaScript', 'React', 'Tailwind CSS', 'Bootstrap', 'Vite'] },
+  { title: 'Backend', items: ['PHP', 'Laravel', 'Python'] },
+  { title: 'Databases', items: ['MySQL', 'MongoDB'] },
+  { title: 'Tools and workflow', items: ['Git and GitHub', 'Jira', 'Scrum'] },
+]
