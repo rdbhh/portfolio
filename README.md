@@ -18,7 +18,7 @@
 ## What's on the page
 
 - **Hero** with a typing line ("I build React interfaces, Laravel APIs, MySQL databases"), a moving aurora background, a glow that follows the mouse and a framed portrait with floating tech badges
-- **Projects**: CarFinder and WeatherOS, each a full app with its own React front end, Laravel API and MySQL database, with a screenshot gallery and links to the code
+- **Projects**: CarFinder and WeatherOS (React, Laravel, MySQL) and Dossier (React, Express, MongoDB), with screenshots and links to the code
 - **How I build**: a real WeatherOS request traced step by step from React, over HTTP and Laravel, down to MySQL, with the JSON answer typing out
 - **Skills** grouped by layer, plus a scrolling strip of every tool in its brand colour
 - **About** with numbers that count up and a timeline of my path so far
@@ -89,6 +89,7 @@ public/
 
 - [CarFinder](https://github.com/rdbhh/carfinder): car catalogue with filters, favorites and an admin panel (React, Laravel, MySQL)
 - [WeatherOS](https://github.com/rdbhh/weatheros): weather app whose design follows the real sky (React, Laravel, MySQL, Open-Meteo)
+- [Dossier](https://github.com/rdbhh/job-tracker): job application tracker with drag and drop (React, Express, MongoDB)
 
 ## Contact
 

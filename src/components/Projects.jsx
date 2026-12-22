@@ -88,7 +88,7 @@ export default function Projects() {
     <section id="projects" className="section">
       <p className="section-kicker reveal">01 / work</p>
       <h2 className="section-title reveal">Projects I built end to end</h2>
-      <p className="section-lead reveal">Each one has its own React front end, Laravel API and MySQL database.</p>
+      <p className="section-lead reveal">Full apps, from the React interface to the API and the database behind it.</p>
 
       <article className="panel spot reveal mt-12 grid gap-8 p-5 md:p-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10">
         <Gallery images={featured.images} title={featured.title} />
@@ -113,7 +113,7 @@ export default function Projects() {
         </div>
       </article>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
+      <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {others.map((p, i) => (
           <article key={p.title} className="panel spot reveal flex flex-col p-5 md:p-6" style={{ '--d': `${i * 120}ms` }}>
             {p.images.length > 0 && <Shot src={p.images[0]} alt={`${p.title} screenshot`} className="mb-6" />}

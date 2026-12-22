@@ -82,6 +82,21 @@ export const projects = [
     live: '',
   },
   {
+    title: 'Dossier',
+    summary:
+      'A job application tracker where every stage is a folder. Drag a card from Applied to Interview and it is saved, and the app tells you which companies to follow up with after a week.',
+    highlights: [
+      'Express 5 API with Mongoose validation and 6 API tests',
+      'React 19 board with drag and drop that puts the card back if saving fails',
+      'MongoDB collection for the jobs',
+    ],
+    tags: ['React', 'Express', 'MongoDB', 'REST API'],
+    layers: ['React', 'Express API', 'MongoDB'],
+    images: ['/projects/dossier-board.png'],
+    github: 'https://github.com/rdbhh/job-tracker',
+    live: '',
+  },
+  {
     title: 'This Portfolio',
     summary:
       'The site you are looking at: a dark single-page portfolio with a typing hero, pointer spotlights, an animated request trace, a CV picker and a working contact form.',
@@ -95,7 +110,7 @@ export const projects = [
 ]
 
 // Shown under the projects. Leave empty to hide it.
-export const nextProject = 'Next up: a project with MongoDB.'
+export const nextProject = 'Next up: a quiz app with React and Laravel.'
 
 export const skillGroups = [
   { title: 'Frontend', items: ['HTML', 'CSS', 'JavaScript', 'React', 'Tailwind CSS', 'Bootstrap', 'Vite'] },
