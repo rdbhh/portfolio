@@ -84,6 +84,14 @@ export default function Projects() {
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         {others.map((p) => (
           <article key={p.title} className="panel reveal p-6 hover:-translate-y-1 hover:border-slate-600">
+            {p.images.length > 0 && (
+              <img
+                src={p.images[0]}
+                alt={`${p.title} screenshot`}
+                className="mb-5 aspect-[16/10] w-full rounded-xl object-cover object-top"
+                loading="lazy"
+              />
+            )}
             <h3 className="text-xl font-bold text-white">{p.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-400">{p.summary}</p>
             <div className="mt-4 flex flex-wrap gap-2">

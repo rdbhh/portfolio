@@ -19,8 +19,8 @@ export const profile = {
     whatsapp: 'https://wa.me/212607787061',
     instagram: 'https://www.instagram.com/rdbh._/',
     // Add yours and the buttons appear automatically:
-    github: '',
-    linkedin: '',
+    github: 'https://github.com/rdbhh',
+    linkedin: 'https://www.linkedin.com/in/rbouich/',
   },
 }
 
@@ -55,6 +55,20 @@ export const projects = [
       '/projects/carfinder-admin.png',
     ],
     github: '',
+    live: '',
+  },
+  {
+    title: 'WeatherOS',
+    summary:
+      'A weather app where you search any city and see the weather now, the next 24 hours and the week, with UV, air quality and sunrise. The background changes with the real sky: sun, stars, rain or a storm. Favorite cities are saved in MySQL.',
+    highlights: [
+      'Laravel 12 API that turns Open-Meteo data into clean JSON, with 14 feature tests',
+      'React 19 front end with city suggestions, keyboard navigation and a weather-reactive design',
+      'MySQL favorites table, and GitHub Actions running the build and tests on every push',
+    ],
+    tags: ['React', 'Laravel', 'MySQL', 'REST API', 'GitHub Actions'],
+    images: ['/projects/weatheros-night.png', '/projects/weatheros-rain.png'],
+    github: 'https://github.com/rdbhh/weatheros',
     live: '',
   },
   {
