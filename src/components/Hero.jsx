@@ -28,7 +28,7 @@ function Badge({ icon: Icon, color, label, className = '', float = 'float-y' }) 
 function Portrait() {
   return (
     <div className="rise relative mx-auto w-full max-w-[400px] px-6 sm:px-0" style={{ '--d': '200ms' }}>
-      <div aria-hidden className="absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgb(56_189_248/0.28),rgb(14_165_233/0.14)_55%,transparent)] blur-2xl" />
+      <div aria-hidden className="absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgb(34_197_94/0.28),rgb(14_165_233/0.14)_55%,transparent)] blur-2xl" />
       <div className="frame relative rounded-[28px] p-px shadow-float">
         <div className="relative overflow-hidden rounded-[27px] bg-card">
           <img

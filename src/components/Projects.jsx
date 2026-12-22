@@ -40,7 +40,7 @@ function Gallery({ images, title }) {
   return (
     <div>
       <div className="relative">
-        <div aria-hidden className="absolute -inset-6 -z-10 rounded-[28px] bg-[radial-gradient(closest-side,rgb(56_189_248/0.18),transparent)] blur-2xl" />
+        <div aria-hidden className="absolute -inset-6 -z-10 rounded-[28px] bg-[radial-gradient(closest-side,rgb(34_197_94/0.18),transparent)] blur-2xl" />
         <Shot key={images[active]} src={images[active]} alt={`${title} screenshot ${active + 1}`} className="shadow-float" />
       </div>
       {images.length > 1 && (
@@ -93,7 +93,7 @@ export default function Projects() {
       <article className="panel spot reveal mt-12 grid gap-8 p-5 md:p-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10">
         <Gallery images={featured.images} title={featured.title} />
         <div className="flex flex-col">
-          <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 text-xs font-medium text-[#7dd3fc]">
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 text-xs font-medium text-[#86efac]">
             <HiStar aria-hidden /> Featured project
           </span>
           <h3 className="mt-4 text-3xl font-semibold tracking-[-0.02em]">{featured.title}</h3>
@@ -101,7 +101,7 @@ export default function Projects() {
           <ul className="mt-5 space-y-3 text-sm text-ink2">
             {featured.highlights.map((h) => (
               <li key={h} className="grid grid-cols-[16px_minmax(0,1fr)] gap-2">
-                <span aria-hidden className="mt-[7px] h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_#38bdf8]" />
+                <span aria-hidden className="mt-[7px] h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_#22c55e]" />
                 {h}
               </li>
             ))}
