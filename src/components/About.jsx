@@ -40,7 +40,7 @@ export default function About() {
                 <span
                   aria-hidden
                   className={`absolute -left-[33px] top-1.5 h-2.5 w-2.5 rounded-full ${
-                    i === 0 ? 'bg-accent shadow-[0_0_0_4px_rgb(34_197_94/0.2)]' : 'border border-muted bg-page'
+                    i === 0 ? 'bg-accent shadow-[0_0_0_4px_rgb(56_189_248/0.2)]' : 'border border-muted bg-page'
                   }`}
                 />
                 <p className="font-mono text-xs text-accent">{j.when}</p>

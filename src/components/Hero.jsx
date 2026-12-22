@@ -28,7 +28,7 @@ function Badge({ icon: Icon, color, label, className = '', float = 'float-y' }) 
 function Portrait() {
   return (
     <div className="rise relative mx-auto w-full max-w-[400px] px-6 sm:px-0" style={{ '--d': '200ms' }}>
-      <div aria-hidden className="absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgb(34_197_94/0.28),rgb(14_165_233/0.14)_55%,transparent)] blur-2xl" />
+      <div aria-hidden className="absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgb(56_189_248/0.28),rgb(14_165_233/0.14)_55%,transparent)] blur-2xl" />
       <div className="frame relative rounded-[28px] p-px shadow-float">
         <div className="relative overflow-hidden rounded-[27px] bg-card">
           <img
@@ -73,14 +73,14 @@ export default function Hero() {
 
       <div className="relative mx-auto grid min-h-[100svh] max-w-6xl items-center gap-14 px-6 pb-20 pt-28 md:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10">
         <div>
-          <p className="rise inline-flex items-center gap-2.5 rounded-full border border-accent/30 bg-accent/10 px-3.5 py-1.5 text-sm text-[#86efac]">
-            <span className="live-dot" aria-hidden />
+          <p className="rise inline-flex items-center gap-2.5 rounded-full border border-[#22c55e]/30 bg-[#22c55e]/10 px-3.5 py-1.5 text-sm text-[#86efac]">
+            <span className="live-dot live-dot-green" aria-hidden />
             {profile.availability}
           </p>
 
           <h1 className="rise mt-6 text-[48px] font-semibold leading-[1.02] tracking-[-0.035em] md:text-[76px]" style={{ '--d': '80ms' }}>
             Hi, I&apos;m{' '}
-            <span className="bg-gradient-to-r from-accent via-[#4ade80] to-sky bg-clip-text text-transparent">{profile.firstName}</span>
+            <span className="bg-gradient-to-r from-cyan-400 to-blue-600 bg-clip-text text-transparent">{profile.firstName}</span>
           </h1>
 
           <p className="rise mt-4 min-h-[2.2em] font-mono text-xl text-ink2 md:text-[28px]" style={{ '--d': '160ms' }} aria-label={`I build ${WORDS.join(', ')}`}>
