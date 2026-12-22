@@ -46,9 +46,9 @@ function Portrait() {
       </div>
 
       <Badge icon={FaReact} color="#61dafb" label="React" className="-left-2 top-[12%] sm:-left-10" />
-      <Badge icon={FaLaravel} color="#ff2d20" label="Laravel" className="-right-2 top-[38%] sm:-right-12" float="float-y-slow" />
+      <Badge icon={FaLaravel} color="#ff2d20" label="Laravel" className="-right-2 top-[38%] sm:-right-12 lg:-right-4 xl:-right-12" float="float-y-slow" />
       <Badge icon={FaDatabase} color="#4ea4d9" label="MySQL" className="-left-2 top-[62%] sm:-left-14" float="float-y-slow" />
-      <div className="absolute -right-2 bottom-[8%] z-20 sm:-right-8">
+      <div className="absolute -right-2 bottom-[8%] z-20 sm:-right-8 lg:-right-4 xl:-right-8">
         <div className="float-y rounded-xl border border-accent/30 bg-card/85 px-3 py-2 font-mono text-xs shadow-float backdrop-blur-md">
           <span className="text-accent">GET</span> <span className="text-ink2">/api/cars</span>{' '}
           <span className="rounded bg-accent/15 px-1.5 py-0.5 text-accent">200</span>
@@ -95,7 +95,7 @@ export default function Hero() {
             {profile.tagline}
           </p>
 
-          <div className="rise mt-9 flex flex-wrap items-center gap-3" style={{ '--d': '320ms' }}>
+          <div className="rise relative z-30 mt-9 flex flex-wrap items-center gap-3" style={{ '--d': '320ms' }}>
             <a href="#projects" className="btn-primary">
               See my projects <HiArrowDown aria-hidden />
             </a>

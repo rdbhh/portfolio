@@ -63,7 +63,7 @@ export const projects = [
       '/projects/carfinder-browse.png',
       '/projects/carfinder-admin.png',
     ],
-    github: '',
+    github: 'https://github.com/rdbhh/carfinder',
     live: '',
   },
   {
