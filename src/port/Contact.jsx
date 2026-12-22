@@ -60,7 +60,7 @@ const Contact = () => {
           @rdbh._
         </a>
         <a
-          href="https://wa.me/+212607787061"
+          href="https://wa.me/+212708053614"
           target="_blank"
           style={styles.link}
         >
