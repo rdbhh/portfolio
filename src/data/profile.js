@@ -9,7 +9,7 @@ export const profile = {
     'I build complete web apps, from the React interface to the Laravel API and the MySQL database behind it.',
   // Formspree form ID, e.g. 'xyzabcde' (from https://formspree.io/f/xyzabcde). Leave empty to use the email-app fallback.
   formspreeId: 'mwlbrooe',
-  availability: 'Open to internships',
+  availability: 'Open to junior developer roles',
   cvs: [
     { label: 'English', code: 'EN', file: '/cv/CV_Reda_Bouich_EN.pdf' },
     { label: 'Français', code: 'FR', file: '/cv/CV_Reda_Bouich_FR.pdf' },
@@ -27,7 +27,7 @@ export const profile = {
 export const about = [
   "I'm a fullstack developer who likes understanding how every layer of an app fits together: what the user clicks, how the API answers, and how the data is stored.",
   'I study with React, Laravel, MySQL and MongoDB, and I learn fastest by building real projects. CarFinder is my biggest one so far: a car catalogue with filters, favorites and an admin panel.',
-  "I'm curious, I like clear code, and I enjoy a good joke while solving a hard problem. I'm looking for an internship where I can learn from a team and ship real features.",
+  "I'm curious, I like clear code, and I enjoy a good joke while solving a hard problem. I'm looking for a junior developer job where I can learn from a team and ship real features.",
 ]
 
 export const stats = [
@@ -38,7 +38,7 @@ export const stats = [
 
 // "My path so far" in the About section, newest first. Edit freely.
 export const journey = [
-  { when: 'Now', title: 'Looking for an internship', where: 'React, Laravel and MySQL' },
+  { when: 'Now', title: 'Looking for a junior developer job', where: 'React, Laravel and MySQL' },
   { when: 'Sept 2025 to Dec 2026', title: 'Contact center agent', where: 'MCC, talking with customers every day' },
   { when: 'Apr to May 2025', title: 'Fullstack intern', where: 'Ministry of Justice' },
   { when: 'Diploma expected July 2027', title: 'DTS in Digital Development, Fullstack', where: 'OFPPT ISTA Hay Riyad' },

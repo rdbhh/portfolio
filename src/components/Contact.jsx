@@ -63,7 +63,7 @@ export default function Contact() {
       <p className="section-kicker reveal">05 / contact</p>
       <h2 className="section-title reveal">Let&apos;s work together</h2>
       <p className="section-lead reveal">
-        I&apos;m open to internships and happy to talk about a project. Send a message and I&apos;ll reply by email.
+        I&apos;m open to junior developer roles and happy to talk about a project. Send a message and I&apos;ll reply by email.
       </p>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
