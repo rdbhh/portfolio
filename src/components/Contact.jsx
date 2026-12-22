@@ -1,17 +1,18 @@
 import { useState } from 'react'
-import { FaEnvelope, FaWhatsapp, FaInstagram, FaGithub, FaLinkedin } from 'react-icons/fa'
+import { FaWhatsapp, FaInstagram, FaGithub, FaLinkedin } from 'react-icons/fa'
+import { HiOutlineEnvelope, HiCheck } from 'react-icons/hi2'
 import { profile } from '../data/profile'
 
 const channels = [
-  { key: 'email', icon: FaEnvelope, label: 'Email', value: profile.links.email, href: `mailto:${profile.links.email}` },
-  { key: 'whatsapp', icon: FaWhatsapp, label: 'WhatsApp', value: 'Message me', href: profile.links.whatsapp },
+  { key: 'email', icon: HiOutlineEnvelope, label: 'Email', value: profile.links.email, href: `mailto:${profile.links.email}` },
+  { key: 'linkedin', icon: FaLinkedin, label: 'LinkedIn', value: 'rbouich', href: profile.links.linkedin },
+  { key: 'github', icon: FaGithub, label: 'GitHub', value: 'rdbhh', href: profile.links.github },
+  { key: 'whatsapp', icon: FaWhatsapp, label: 'WhatsApp', value: 'Send a message', href: profile.links.whatsapp },
   { key: 'instagram', icon: FaInstagram, label: 'Instagram', value: '@rdbh._', href: profile.links.instagram },
-  { key: 'github', icon: FaGithub, label: 'GitHub', value: 'My code', href: profile.links.github },
-  { key: 'linkedin', icon: FaLinkedin, label: 'LinkedIn', value: 'Connect', href: profile.links.linkedin },
 ].filter((c) => c.href)
 
 const field =
-  'w-full rounded-xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-accent disabled:opacity-60'
+  'w-full rounded-lg border border-line bg-page px-3.5 py-2.5 text-[15px] text-ink placeholder-muted outline-none transition-colors duration-150 hover:border-[rgb(148_163_184/0.3)] focus:border-accent focus:bg-card disabled:opacity-60'
 
 const empty = { name: '', email: '', message: '', _gotcha: '' }
 
@@ -59,59 +60,52 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section">
-      <p className="section-eyebrow reveal">Get in touch</p>
+      <p className="section-kicker reveal">05 / contact</p>
       <h2 className="section-title reveal">Let&apos;s work together</h2>
-      <p className="reveal mt-4 max-w-2xl text-slate-400">
-        I&apos;m looking for an internship and happy to talk about a project or an opportunity. Send me a message and
-        I&apos;ll get back to you.
+      <p className="section-lead reveal">
+        I&apos;m open to internships and happy to talk about a project. Send a message and I&apos;ll reply by email.
       </p>
 
-      <div className="mt-10 grid gap-8 md:grid-cols-2">
-        <form onSubmit={submit} className="panel reveal space-y-4 p-6">
+      <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <form onSubmit={submit} className="panel spot reveal p-5 md:p-8">
           {status === 'success' ? (
-            <div role="status" className="flex flex-col items-center gap-3 py-10 text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 text-2xl text-emerald-400">
-                ✓
+            <div role="status" className="flex flex-col items-start gap-3 py-8">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/15 text-xl text-accent">
+                <HiCheck aria-hidden />
               </span>
-              <p className="text-lg font-semibold text-white">Message sent</p>
-              <p className="text-sm text-slate-400">Thanks for reaching out. I&apos;ll reply as soon as I can.</p>
-              <button type="button" className="btn-ghost mt-2 !py-2" onClick={() => setStatus('idle')}>
+              <p className="text-lg font-medium">Message sent</p>
+              <p className="text-ink2">Thanks for reaching out. I&apos;ll reply as soon as I can.</p>
+              <button type="button" className="btn-ghost btn-sm mt-2" onClick={() => setStatus('idle')}>
                 Send another
               </button>
             </div>
           ) : (
-            <>
-              <div>
-                <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-slate-300">
-                  Name
-                </label>
-                <input
-                  id="name"
-                  required
-                  disabled={sending}
-                  className={field}
-                  placeholder="Your name"
-                  value={form.name}
-                  onChange={set('name')}
-                />
+            <div className="space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="name" className="mb-2 block text-sm font-medium">
+                    Name
+                  </label>
+                  <input id="name" required disabled={sending} className={field} placeholder="Your name" value={form.name} onChange={set('name')} />
+                </div>
+                <div>
+                  <label htmlFor="email" className="mb-2 block text-sm font-medium">
+                    Email
+                  </label>
+                  <input
+                    id="email"
+                    type="email"
+                    required
+                    disabled={sending}
+                    className={field}
+                    placeholder="you@company.com"
+                    value={form.email}
+                    onChange={set('email')}
+                  />
+                </div>
               </div>
               <div>
-                <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-slate-300">
-                  Email
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  required
-                  disabled={sending}
-                  className={field}
-                  placeholder="you@example.com"
-                  value={form.email}
-                  onChange={set('email')}
-                />
-              </div>
-              <div>
-                <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-slate-300">
+                <label htmlFor="message" className="mb-2 block text-sm font-medium">
                   Message
                 </label>
                 <textarea
@@ -120,7 +114,7 @@ export default function Contact() {
                   rows="5"
                   disabled={sending}
                   className={field}
-                  placeholder="Tell me about your project..."
+                  placeholder="The role, the team, or the project"
                   value={form.message}
                   onChange={set('message')}
                 />
@@ -139,34 +133,30 @@ export default function Contact() {
               />
 
               {status === 'error' && (
-                <p role="alert" className="rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-2.5 text-sm text-red-300">
+                <p role="alert" className="rounded-lg border border-[#f87171]/30 bg-[#f87171]/10 px-3.5 py-2.5 text-sm text-[#fca5a5]">
                   {error} You can also email me at {profile.links.email}.
                 </p>
               )}
 
-              <button type="submit" disabled={sending} className="btn-primary w-full disabled:cursor-wait disabled:opacity-70">
-                {sending ? 'Sending...' : 'Send message'}
+              <button type="submit" disabled={sending} className="btn-primary w-full disabled:cursor-wait disabled:opacity-70 sm:w-auto">
+                {sending ? 'Sending' : 'Send message'}
               </button>
-            </>
+            </div>
           )}
         </form>
 
-        <ul className="reveal grid content-start gap-4">
+        <ul className="panel reveal divide-y divide-line self-start">
           {channels.map(({ key, icon: Icon, label, value, href }) => (
             <li key={key}>
               <a
                 href={href}
                 target={key === 'email' ? undefined : '_blank'}
                 rel="noreferrer"
-                className="panel flex items-center gap-4 p-5 hover:-translate-y-0.5 hover:border-accent"
+                className="grid grid-cols-[18px_88px_minmax(0,1fr)] items-center gap-3 px-5 py-4 transition-colors duration-150 first:rounded-t-2xl last:rounded-b-2xl hover:bg-raised"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-xl text-accent">
-                  <Icon />
-                </span>
-                <span>
-                  <span className="block text-sm text-slate-400">{label}</span>
-                  <span className="block font-semibold text-white">{value}</span>
-                </span>
+                <Icon className="text-lg text-muted" aria-hidden />
+                <span className="text-sm text-ink2">{label}</span>
+                <span className="truncate text-sm font-medium">{value}</span>
               </a>
             </li>
           ))}

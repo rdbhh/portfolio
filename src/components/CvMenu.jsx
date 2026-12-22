@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { HiDownload, HiChevronDown } from 'react-icons/hi'
+import { HiArrowDownTray, HiChevronDown } from 'react-icons/hi2'
 import { profile } from '../data/profile'
 
 // Button that lets the visitor choose the English or the French CV.
@@ -23,15 +23,13 @@ export default function CvMenu({ label = 'Download CV', className = 'btn-ghost',
   return (
     <div ref={ref} className="relative inline-block">
       <button type="button" className={className} onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open}>
-        <HiDownload /> {label}
-        <HiChevronDown className={`transition ${open ? 'rotate-180' : ''}`} />
+        <HiArrowDownTray aria-hidden /> {label}
+        <HiChevronDown aria-hidden className={`text-muted transition-transform duration-150 ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
         <ul
           role="menu"
-          className={`absolute z-50 mt-2 w-48 overflow-hidden rounded-xl border border-slate-700 bg-slate-900 shadow-xl ${
-            align === 'right' ? 'right-0' : 'left-0'
-          }`}
+          className={`absolute z-50 mt-2 w-52 rounded-xl border border-line bg-card p-1 shadow-float ${align === 'right' ? 'right-0' : 'left-0'}`}
         >
           {profile.cvs.map((cv) => (
             <li key={cv.code} role="none">
@@ -40,10 +38,10 @@ export default function CvMenu({ label = 'Download CV', className = 'btn-ghost',
                 href={cv.file}
                 download
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between px-4 py-3 text-sm font-semibold text-slate-200 transition hover:bg-slate-800 hover:text-accent"
+                className="flex h-10 items-center justify-between rounded-lg px-3 text-sm text-ink transition-colors duration-150 hover:bg-raised"
               >
                 {cv.label}
-                <span className="text-xs text-slate-500">{cv.code} · PDF</span>
+                <span className="meta">{cv.code} PDF</span>
               </a>
             </li>
           ))}

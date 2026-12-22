@@ -5,20 +5,31 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      // UI UX Pro Max "developer dark": code-dark surfaces, endpoint green, syntax blue and cyan.
       colors: {
-        ink: '#020617',
-        accent: '#a0c4ff',
+        page: '#020617',
+        card: '#0b1222',
+        raised: '#121b2f',
+        ink: '#f8fafc',
+        ink2: '#cbd5e1',
+        muted: '#94a3b8',
+        line: 'rgb(148 163 184 / 0.14)',
+        accent: '#22c55e',
+        'accent-deep': '#16a34a',
+        sky: '#38bdf8',
+        syntax: '#c4b5fd',
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'],
+        sans: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
-      keyframes: {
-        blink: { '0%,100%': { opacity: 1 }, '50%': { opacity: 0 } },
-        float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } },
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
-      animation: {
-        blink: 'blink 1s step-end infinite',
-        float: 'float 6s ease-in-out infinite',
+      boxShadow: {
+        soft: '0 1px 0 rgb(255 255 255 / 0.04) inset',
+        float: '0 24px 60px rgb(0 0 0 / 0.45)',
+        glow: '0 0 0 1px rgb(34 197 94 / 0.35), 0 10px 40px -10px rgb(34 197 94 / 0.55)',
       },
     },
   },

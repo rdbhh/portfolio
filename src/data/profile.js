@@ -36,6 +36,14 @@ export const stats = [
   { value: '1', label: 'Full admin panel', hint: 'CRUD and uploads' },
 ]
 
+// "My path so far" in the About section, newest first. Edit freely.
+export const journey = [
+  { when: 'Now', title: 'Looking for an internship', where: 'React, Laravel and MySQL' },
+  { when: 'Sept 2025 to Dec 2026', title: 'Contact center agent', where: 'MCC, talking with customers every day' },
+  { when: 'Apr to May 2025', title: 'Fullstack intern', where: 'Ministry of Justice' },
+  { when: 'Diploma in July 2026', title: 'DTS in Digital Development, Fullstack', where: 'OFPPT ISTA Hay Riyad' },
+]
+
 export const projects = [
   {
     title: 'CarFinder',
@@ -48,6 +56,7 @@ export const projects = [
       'MySQL database with migrations and seeders, plus a protected admin area',
     ],
     tags: ['React', 'Vite', 'Laravel', 'MySQL', 'REST API'],
+    layers: ['React', 'Laravel API', 'MySQL'],
     images: [
       '/projects/carfinder-home.png',
       '/projects/carfinder-detail.png',
@@ -67,6 +76,7 @@ export const projects = [
       'MySQL favorites table, and GitHub Actions running the build and tests on every push',
     ],
     tags: ['React', 'Laravel', 'MySQL', 'REST API', 'GitHub Actions'],
+    layers: ['React', 'Laravel API', 'MySQL', 'Open-Meteo'],
     images: ['/projects/weatheros-night.png', '/projects/weatheros-rain.png'],
     github: 'https://github.com/rdbhh/weatheros',
     live: '',
@@ -74,14 +84,18 @@ export const projects = [
   {
     title: 'This Portfolio',
     summary:
-      'The site you are looking at: a responsive single-page portfolio with smooth scrolling, scroll animations and a mobile menu.',
+      'The site you are looking at: a dark single-page portfolio with a typing hero, pointer spotlights, an animated request trace, a CV picker and a working contact form.',
     highlights: ['Built with React, Vite and Tailwind CSS', 'Fully responsive and keyboard friendly'],
     tags: ['React', 'Tailwind CSS', 'Vite'],
-    images: [],
+    layers: ['React', 'Tailwind CSS', 'Formspree'],
+    images: ['/projects/portfolio-hero.png'],
     github: '',
     live: '',
   },
 ]
+
+// Shown under the projects. Leave empty to hide it.
+export const nextProject = 'Next up: a project with MongoDB.'
 
 export const skillGroups = [
   { title: 'Frontend', items: ['HTML', 'CSS', 'JavaScript', 'React', 'Tailwind CSS', 'Bootstrap', 'Vite'] },
