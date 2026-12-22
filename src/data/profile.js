@@ -41,7 +41,7 @@ export const journey = [
   { when: 'Now', title: 'Looking for an internship', where: 'React, Laravel and MySQL' },
   { when: 'Sept 2025 to Dec 2026', title: 'Contact center agent', where: 'MCC, talking with customers every day' },
   { when: 'Apr to May 2025', title: 'Fullstack intern', where: 'Ministry of Justice' },
-  { when: 'Diploma in July 2026', title: 'DTS in Digital Development, Fullstack', where: 'OFPPT ISTA Hay Riyad' },
+  { when: 'Diploma expected July 2027', title: 'DTS in Digital Development, Fullstack', where: 'OFPPT ISTA Hay Riyad' },
 ]
 
 export const projects = [
