@@ -6,7 +6,7 @@ export const profile = {
   role: 'Fullstack Developer',
   roles: ['Fullstack Developer', 'React Developer', 'Laravel Developer'],
   tagline:
-    'I build complete web apps, from the React interface to the Laravel API and the MySQL database behind it.',
+    'Junior fullstack developer. I build complete web apps, from the React interface to the Laravel API and the MySQL database behind it, and I\'m ready to join a team and ship real features.',
   // Formspree form ID, e.g. 'xyzabcde' (from https://formspree.io/f/xyzabcde). Leave empty to use the email-app fallback.
   formspreeId: 'mwlbrooe',
   availability: 'Open to junior developer roles',
