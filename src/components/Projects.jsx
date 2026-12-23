@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { FaGithub } from 'react-icons/fa'
-import { HiArrowTopRightOnSquare, HiStar } from 'react-icons/hi2'
+import { HiArrowTopRightOnSquare, HiArrowUp, HiStar } from 'react-icons/hi2'
 import { projects, nextProject } from '../data/profile'
 
 // Which layers a project touches, with a pulse running from one layer to the next.
@@ -83,15 +83,42 @@ function Links({ project }) {
 }
 
 export default function Projects() {
-  const [featured, ...others] = projects
+  // Order matters: the first project fills the big spot, the rest sit in the small cards.
+  const [order, setOrder] = useState(projects)
+  const spotRef = useRef(null)
+  const [featured, ...others] = order
+
+  const feature = (index) => {
+    setOrder((prev) => {
+      const next = [...prev]
+      ;[next[0], next[index + 1]] = [next[index + 1], next[0]]
+      return next
+    })
+    // Bring the big spot into view if the click came from far below it.
+    requestAnimationFrame(() => {
+      const el = spotRef.current
+      if (!el) return
+      const top = el.getBoundingClientRect().top
+      if (top < 0 || top > window.innerHeight * 0.4) {
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
+      }
+    })
+  }
+
   return (
     <section id="projects" className="section">
       <p className="section-kicker reveal">01 / work</p>
       <h2 className="section-title reveal">Projects I built end to end</h2>
-      <p className="section-lead reveal">Full apps, from the React interface to the API and the database behind it.</p>
+      <p className="section-lead reveal">Full apps, from the React interface to the API and the database behind it. Click a project below to see its details.</p>
 
-      <article className="panel spot reveal mt-12 grid gap-8 p-5 md:p-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10">
-        <Gallery images={featured.images} title={featured.title} />
+      <article
+        ref={spotRef}
+        key={featured.title}
+        className="panel spot swap-in mt-12 grid scroll-mt-24 gap-8 p-5 md:p-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10"
+        aria-live="polite"
+      >
+        <Gallery key={featured.title} images={featured.images} title={featured.title} />
         <div className="flex flex-col">
           <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 text-xs font-medium text-[#86efac]">
             <HiStar aria-hidden /> Featured project
@@ -115,15 +142,40 @@ export default function Projects() {
 
       <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {others.map((p, i) => (
-          <article key={p.title} className="panel spot reveal flex flex-col p-5 md:p-6" style={{ '--d': `${i * 120}ms` }}>
+          <article
+            key={p.title}
+            onClick={() => feature(i)}
+            className="panel spot group/card swap-in flex cursor-pointer flex-col p-5 transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-accent/40 md:p-6"
+          >
             {p.images.length > 0 && <Shot src={p.images[0]} alt={`${p.title} screenshot`} className="mb-6" />}
             <h3 className="text-xl font-semibold">{p.title}</h3>
             <p className="mt-2 text-ink2">{p.summary}</p>
             <div className="mt-5">
               <LayerTrail layers={p.layers} />
             </div>
-            <div className="mt-auto">
-              <Links project={p} />
+            <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  feature(i)
+                }}
+                className="btn-primary btn-sm"
+                aria-label={`View details of ${p.title}`}
+              >
+                View details <HiArrowUp aria-hidden />
+              </button>
+              {p.github && (
+                <a
+                  href={p.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="btn-ghost btn-sm"
+                >
+                  <FaGithub aria-hidden /> Code
+                </a>
+              )}
             </div>
           </article>
         ))}
