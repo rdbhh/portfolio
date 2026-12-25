@@ -21,11 +21,14 @@ const json = [
 ]
 
 export default function RequestTrace() {
-  const [ref, inView] = useInView({ threshold: 0.35 })
+  const [ref, inView] = useInView(0.35)
   const [step, setStep] = useState(0)
 
   useEffect(() => {
-    if (!inView) return
+    if (!inView) {
+      setStep(0)
+      return
+    }
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       setStep(steps.length + json.length)
       return

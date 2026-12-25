@@ -3,28 +3,39 @@ import { useEffect, useRef, useState } from 'react'
 const reducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
-// Adds the "in" class to every .reveal element when it scrolls into view.
+// Calls enter(el) each time an element scrolls into view, and leave(el) once it is well off screen,
+// so entrances can play again. The 100px gap keeps the resets out of sight.
+function watch(els, enter, leave, threshold) {
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(enter)
+    return
+  }
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && enter(e.target)), { threshold })
+  const gone = new IntersectionObserver((entries) => entries.forEach((e) => !e.isIntersecting && leave(e.target)), {
+    rootMargin: '100px 0px',
+  })
+  els.forEach((el) => {
+    seen.observe(el)
+    gone.observe(el)
+  })
+  return () => {
+    seen.disconnect()
+    gone.disconnect()
+  }
+}
+
+// Keeps the "in" class on .reveal elements while they are on screen.
 export function useReveal() {
-  useEffect(() => {
-    const els = document.querySelectorAll('.reveal')
-    if (!('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('in'))
-      return
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('in')
-            io.unobserve(e.target)
-          }
-        })
-      },
-      { threshold: 0.12 },
-    )
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
-  }, [])
+  useEffect(
+    () =>
+      watch(
+        document.querySelectorAll('.reveal'),
+        (el) => el.classList.add('in'),
+        (el) => el.classList.remove('in'),
+        0.12,
+      ),
+    [],
+  )
 }
 
 // Feeds the pointer position to .spot cards (glowing border).
@@ -95,30 +106,15 @@ export function useHeroReplay(ref, run) {
   }, [run])
 }
 
-// True once the element has scrolled into view.
-export function useInView(options = { threshold: 0.3 }) {
+// True while the element is on screen.
+export function useInView(threshold) {
   const ref = useRef(null)
   const [inView, setInView] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el || !('IntersectionObserver' in window)) {
-      setInView(true)
-      return
-    }
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        setInView(true)
-        io.disconnect()
-      }
-    }, options)
-    io.observe(el)
-    return () => io.disconnect()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  useEffect(() => watch([ref.current], () => setInView(true), () => setInView(false), threshold), [threshold])
   return [ref, inView]
 }
 
-// Counts from 0 to `to` once `start` is true.
+// Counts from 0 to `to` each time `start` turns true.
 export function useCountUp(to, start, duration = 1200) {
   const [value, setValue] = useState(reducedMotion() ? to : 0)
   useEffect(() => {

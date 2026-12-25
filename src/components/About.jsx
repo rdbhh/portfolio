@@ -15,7 +15,7 @@ function Stat({ value, label, hint, start, delay }) {
 const [statement, ...story] = about
 
 export default function About() {
-  const [ref, inView] = useInView({ threshold: 0.4 })
+  const [ref, inView] = useInView(0.4)
   return (
     <section id="about" className="section">
       <h2 className="section-title reveal">
