@@ -16,7 +16,7 @@ export const profile = {
     { label: 'Français', code: 'FR', file: '/cv/CV_Reda_Bouich_FR.pdf' },
   ],
   links: {
-    email: 'redabouich1999@gmail.com',
+    email: 'reda.bouich.01@gmail.com',
     whatsapp: 'https://wa.me/212708053614',
     instagram: 'https://www.instagram.com/rdbh._/',
     // Add yours and the buttons appear automatically:

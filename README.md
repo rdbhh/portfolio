@@ -97,4 +97,4 @@ public/
 
 ## Contact
 
-I'm looking for a junior developer job. Email me at redabouich1999@gmail.com or find me on [LinkedIn](https://www.linkedin.com/in/rbouich/).
+I'm looking for a junior developer job. Email me at reda.bouich.01@gmail.com or find me on [LinkedIn](https://www.linkedin.com/in/rbouich/).
