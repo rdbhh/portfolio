@@ -27,7 +27,7 @@ export function useReveal() {
   }, [])
 }
 
-// Feeds the pointer position to .spot cards (glowing border) and the hero glow.
+// Feeds the pointer position to .spot cards (glowing border).
 export function useSpotlight() {
   useEffect(() => {
     const move = (e) => {
@@ -37,42 +37,62 @@ export function useSpotlight() {
         card.style.setProperty('--mx', `${e.clientX - r.left}px`)
         card.style.setProperty('--my', `${e.clientY - r.top}px`)
       }
-      const hero = document.getElementById('top')
-      if (hero) {
-        const r = hero.getBoundingClientRect()
-        hero.style.setProperty('--hx', `${e.clientX - r.left}px`)
-        hero.style.setProperty('--hy', `${e.clientY - r.top}px`)
-      }
     }
     window.addEventListener('pointermove', move, { passive: true })
     return () => window.removeEventListener('pointermove', move)
   }, [])
 }
 
-// Types each word, waits, deletes it, then moves to the next one.
-export function useTyped(words, { type = 70, erase = 35, hold = 1600 } = {}) {
-  const [state, setState] = useState({ i: 0, text: reducedMotion() ? words[0] : '', deleting: false })
+// Replays the hero entrance when the visitor scrolls back up to it, or when `run` changes (logo click).
+export function useHeroReplay(ref, run) {
+  const replay = useRef(null)
 
   useEffect(() => {
-    if (reducedMotion()) return
-    const word = words[state.i % words.length]
-    let delay = state.deleting ? erase : type
-    if (!state.deleting && state.text === word) delay = hold
-    if (state.deleting && state.text === '') delay = 250
+    const hero = ref.current
+    if (!hero || !('IntersectionObserver' in window)) return
+    const entrance = () =>
+      hero.getAnimations({ subtree: true }).filter((a) => ['name-drop', 'person-slide'].includes(a.animationName))
+    let hidden = false // back at the first frame, waiting to play
+    let onScreen = true
 
-    const t = setTimeout(() => {
-      setState((s) => {
-        const w = words[s.i % words.length]
-        if (!s.deleting && s.text === w) return { ...s, deleting: true }
-        if (s.deleting && s.text === '') return { i: s.i + 1, text: '', deleting: false }
-        const text = s.deleting ? w.slice(0, s.text.length - 1) : w.slice(0, s.text.length + 1)
-        return { ...s, text }
+    const rewind = () => {
+      hidden = true
+      entrance().forEach((a) => {
+        a.pause()
+        a.currentTime = 0
       })
-    }, delay)
-    return () => clearTimeout(t)
-  }, [state, words, type, erase, hold])
+    }
+    const play = () => {
+      hidden = false
+      entrance().forEach((a) => a.play())
+    }
 
-  return state.text
+    // Rewind once the hero is fully off screen.
+    const gone = new IntersectionObserver(([e]) => !e.isIntersecting && rewind())
+    // Play when the hero reaches past the middle of the screen again.
+    const back = new IntersectionObserver(
+      ([e]) => {
+        onScreen = e.isIntersecting
+        if (onScreen && hidden) play()
+      },
+      { rootMargin: '-50% 0px 0px 0px' },
+    )
+    gone.observe(hero)
+    back.observe(hero)
+
+    replay.current = () => {
+      rewind()
+      if (onScreen) play()
+    }
+    return () => {
+      gone.disconnect()
+      back.disconnect()
+    }
+  }, [ref])
+
+  useEffect(() => {
+    if (run > 0) replay.current?.()
+  }, [run])
 }
 
 // True once the element has scrolled into view.

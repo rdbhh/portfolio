@@ -5,19 +5,17 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
-      // UI UX Pro Max "developer dark": code-dark surfaces, endpoint green, syntax blue and cyan.
+      // colorhunt.co/palette/f4f0ebd5b0b03b3b5e1a1d46: indigo page, slate surfaces, cream text, rose accent.
+      // Values live in index.css, so a section or card can switch them (.on-slate, .on-cream, .on-rose).
       colors: {
-        page: '#020617',
-        card: '#0b1222',
-        raised: '#121b2f',
-        ink: '#f8fafc',
-        ink2: '#cbd5e1',
-        muted: '#94a3b8',
-        line: 'rgb(148 163 184 / 0.14)',
-        accent: '#22c55e',
-        'accent-deep': '#16a34a',
-        sky: '#38bdf8',
-        syntax: '#c4b5fd',
+        page: 'rgb(var(--page) / <alpha-value>)',
+        card: 'rgb(var(--card) / <alpha-value>)',
+        raised: 'rgb(var(--raised) / <alpha-value>)',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        ink2: 'rgb(var(--ink2) / <alpha-value>)',
+        muted: 'rgb(var(--muted) / <alpha-value>)',
+        line: 'rgb(var(--ink) / 0.15)',
+        accent: 'rgb(var(--accent) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
@@ -29,7 +27,7 @@ export default {
       boxShadow: {
         soft: '0 1px 0 rgb(255 255 255 / 0.04) inset',
         float: '0 24px 60px rgb(0 0 0 / 0.45)',
-        glow: '0 0 0 1px rgb(34 197 94 / 0.35), 0 10px 40px -10px rgb(34 197 94 / 0.55)',
+        glow: '0 0 0 1px rgb(213 176 176 / 0.35), 0 10px 40px -10px rgb(213 176 176 / 0.55)',
       },
     },
   },

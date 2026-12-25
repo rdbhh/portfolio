@@ -12,7 +12,7 @@ const links = [
   { href: '#contact', label: 'Contact' },
 ]
 
-export default function Navbar() {
+export default function Navbar({ onHome }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('')
@@ -42,15 +42,23 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-        scrolled || open ? 'border-line bg-page/75 backdrop-blur-xl' : 'border-transparent bg-transparent'
+        scrolled || open ? 'border-line bg-page/90 backdrop-blur-xl' : 'border-transparent bg-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-8">
-        <a href="#top" className="group flex items-center gap-2.5 text-[17px] font-semibold" onClick={() => setOpen(false)}>
+      <div className="flex h-16 items-center justify-between px-6 md:px-8 lg:px-[4vw]">
+        <a
+          href="#top"
+          className="group flex h-11 items-center gap-2.5 text-[17px] font-semibold"
+          onClick={() => {
+            setOpen(false)
+            onHome()
+          }}
+        >
           <span className="grid h-8 w-8 place-items-center rounded-lg border border-accent/40 bg-accent/10 font-mono text-sm text-accent transition-colors group-hover:bg-accent group-hover:text-page">
             RB
           </span>
-          {profile.name}
+          {/* The hero already shows the name in giant letters, so it only appears here after scrolling. */}
+          <span className={`transition-opacity duration-300 ${scrolled || open ? 'opacity-100' : 'opacity-0'}`}>{profile.name}</span>
         </a>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
@@ -59,7 +67,7 @@ export default function Navbar() {
               key={l.href}
               href={l.href}
               className={`relative rounded-lg px-3 py-2 text-sm transition-colors duration-200 hover:text-ink ${
-                active === l.href ? 'text-ink' : 'text-muted'
+                active === l.href ? 'text-ink' : 'text-ink2'
               }`}
             >
               {l.label}
@@ -75,7 +83,7 @@ export default function Navbar() {
         </nav>
 
         <button
-          className="-mr-2 rounded-md p-2 text-2xl text-ink md:hidden"
+          className="-mr-2.5 rounded-md p-2.5 text-2xl text-ink md:hidden"
           onClick={() => setOpen((o) => !o)}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
@@ -86,7 +94,7 @@ export default function Navbar() {
 
       <span
         aria-hidden
-        className="absolute bottom-[-1px] left-0 h-px origin-left bg-gradient-to-r from-accent to-sky"
+        className="absolute bottom-[-1px] left-0 h-px origin-left bg-accent"
         style={{ width: '100%', transform: `scaleX(${progress})` }}
       />
 

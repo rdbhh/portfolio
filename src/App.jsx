@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import TechMarquee from './components/TechMarquee'
@@ -10,13 +11,14 @@ import { useReveal, useSpotlight } from './hooks'
 import { profile } from './data/profile'
 
 export default function App() {
+  const [heroRun, setHeroRun] = useState(0) // goes up on each logo click to replay the hero
   useReveal()
   useSpotlight()
   return (
     <>
-      <Navbar />
+      <Navbar onHome={() => setHeroRun((n) => n + 1)} />
       <main>
-        <Hero />
+        <Hero run={heroRun} />
         <TechMarquee />
         <Projects />
         <RequestTrace />
@@ -25,7 +27,7 @@ export default function App() {
         <Contact />
       </main>
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-8 text-sm text-muted md:px-8">
+        <div className="mx-auto flex max-w-[1760px] flex-wrap items-center justify-between gap-3 px-6 py-8 text-sm text-muted md:px-8 lg:px-[4vw]">
           <span>
             © {new Date().getFullYear()} {profile.name}
           </span>

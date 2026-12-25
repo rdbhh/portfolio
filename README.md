@@ -12,12 +12,12 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/hero.png" alt="The portfolio hero: Hi, I'm Reda, with a typing line and a framed portrait" width="100%" />
+  <img src="docs/screenshots/hero.png" alt="The portfolio hero: the name Reda Bouich in giant letters, partly hidden behind a portrait" width="100%" />
 </p>
 
 ## What's on the page
 
-- **Hero** with a typing line ("I build React interfaces, Laravel APIs, MySQL databases"), a moving aurora background, a glow that follows the mouse and a framed portrait with floating tech badges
+- **Hero** with my name in giant letters tucked behind a portrait cutout, built from stacked CSS layers
 - **Projects**: CarFinder and WeatherOS (React, Laravel, MySQL) and Dossier (React, Express, MongoDB), with screenshots and links to the code
 - **How I build**: a real WeatherOS request traced step by step from React, over HTTP and Laravel, down to MySQL, with the JSON answer typing out
 - **Skills** grouped by layer, plus a scrolling strip of every tool in its brand colour

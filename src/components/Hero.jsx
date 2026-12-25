@@ -1,11 +1,10 @@
+import { useEffect, useRef, useState } from 'react'
 import { HiArrowDown } from 'react-icons/hi2'
-import { FaGithub, FaLinkedin, FaInstagram, FaWhatsapp, FaReact, FaLaravel, FaDatabase } from 'react-icons/fa'
+import { FaGithub, FaLinkedin, FaInstagram, FaWhatsapp } from 'react-icons/fa'
 import CvMenu from './CvMenu'
 import { profile } from '../data/profile'
-import { useTyped } from '../hooks'
-import photo from '../portrait.jpg'
-
-const WORDS = ['React interfaces', 'Laravel APIs', 'MySQL databases', 'full apps, end to end']
+import { useHeroReplay } from '../hooks'
+import cutout from '../portrait-cutout.webp'
 
 const socials = [
   { href: profile.links.github, icon: FaGithub, label: 'GitHub' },
@@ -14,122 +13,79 @@ const socials = [
   { href: profile.links.instagram, icon: FaInstagram, label: 'Instagram' },
 ].filter((s) => s.href)
 
-function Badge({ icon: Icon, color, label, className = '', float = 'float-y' }) {
-  return (
-    <div className={`absolute z-20 ${className}`}>
-      <div className={`${float} flex items-center gap-2 rounded-xl border border-line bg-card/85 px-3 py-2 text-sm font-medium shadow-float backdrop-blur-md`}>
-        <Icon style={{ color }} className="text-lg" aria-hidden />
-        {label}
-      </div>
-    </div>
-  )
-}
+// Layers, back to front: wall, giant name, portrait cutout, shade, copy.
+// The sizes that keep the name tucked behind the hair live in index.css (.hero).
+export default function Hero({ run }) {
+  const [ready, setReady] = useState(false)
+  const portrait = useRef(null)
+  const hero = useRef(null)
+  useHeroReplay(hero, run)
 
-function Portrait() {
+  // A cached portrait can finish loading before React attaches onLoad.
+  useEffect(() => {
+    if (portrait.current?.complete) setReady(true)
+  }, [])
+
   return (
-    <div className="rise relative mx-auto w-full max-w-[400px] px-6 sm:px-0" style={{ '--d': '200ms' }}>
-      <div aria-hidden className="absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgb(34_197_94/0.28),rgb(14_165_233/0.14)_55%,transparent)] blur-2xl" />
-      <div className="frame relative rounded-[28px] p-px shadow-float">
-        <div className="relative overflow-hidden rounded-[27px] bg-card">
-          <img
-            src={photo}
-            alt="Portrait of Reda Bouich"
-            width="1000"
-            height="1250"
-            className="aspect-[4/5] w-full object-cover"
+    <section ref={hero} id="top" className={`hero ${ready ? 'is-ready' : ''}`}>
+      <p className="hero-name" aria-hidden="true">
+        {profile.name.split(' ').map((word) => (
+          <span key={word}>{word}</span>
+        ))}
+      </p>
+      <img
+        ref={portrait}
+        src={cutout}
+        alt={`Portrait of ${profile.name}`}
+        width="1000"
+        height="1250"
+        onLoad={() => setReady(true)}
+        onError={() => setReady(true)}
+        className="hero-person"
+      />
+      <div aria-hidden className="hero-shade" />
+
+      <div className="hero-copy px-6 md:px-8 lg:px-[4vw]">
+        <p className="rise flex items-center gap-2.5 text-base text-ink">
+          <span className="live-dot" aria-hidden />
+          {profile.availability}
+        </p>
+
+        <h1 className="rise mt-3 text-[26px] font-semibold leading-[1.08] tracking-[-0.025em] md:text-[44px]" style={{ '--d': '80ms' }}>
+          <span className="sr-only">{profile.name}, </span>
+          {profile.headline}
+        </h1>
+
+        <p className="rise mt-3 max-w-[31rem] text-base leading-[1.6] text-[#f4f0eb] md:text-lg" style={{ '--d': '160ms' }}>
+          {profile.tagline}
+        </p>
+
+        <div className="rise relative z-30 mt-6 flex flex-wrap items-center gap-2.5 md:mt-7 sm:gap-3" style={{ '--d': '240ms' }}>
+          <a href="#projects" className="btn-primary !shadow-none max-sm:gap-1.5 max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-sm">
+            See my projects <HiArrowDown aria-hidden />
+          </a>
+          <CvMenu
+            className="btn-ghost !border-white/25 max-sm:gap-1.5 max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-sm"
+            menuClassName="max-sm:bottom-full max-sm:left-auto max-sm:right-0 max-sm:mb-2"
           />
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-page/80 to-transparent" />
-          <p className="absolute bottom-4 left-4 flex items-center gap-2 rounded-lg border border-line bg-page/70 px-3 py-1.5 font-mono text-xs text-ink2 backdrop-blur">
-            <span className="live-dot" aria-hidden /> {profile.role}
-          </p>
-        </div>
-      </div>
-
-      <Badge icon={FaReact} color="#61dafb" label="React" className="-left-2 top-[12%] sm:-left-10" />
-      <Badge icon={FaLaravel} color="#ff2d20" label="Laravel" className="-right-2 top-[38%] sm:-right-12 lg:-right-4 xl:-right-12" float="float-y-slow" />
-      <Badge icon={FaDatabase} color="#4ea4d9" label="MySQL" className="-left-2 top-[62%] sm:-left-14" float="float-y-slow" />
-      <div className="absolute -right-2 bottom-[8%] z-20 sm:-right-8 lg:-right-4 xl:-right-8">
-        <div className="float-y rounded-xl border border-accent/30 bg-card/85 px-3 py-2 font-mono text-xs shadow-float backdrop-blur-md">
-          <span className="text-accent">GET</span> <span className="text-ink2">/api/cars</span>{' '}
-          <span className="rounded bg-accent/15 px-1.5 py-0.5 text-accent">200</span>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-export default function Hero() {
-  const typed = useTyped(WORDS)
-  return (
-    <section id="top" className="relative overflow-hidden">
-      <div aria-hidden className="aurora">
-        <span />
-        <span />
-        <span />
-      </div>
-      <div aria-hidden className="grid-bg" />
-      <div aria-hidden className="hero-glow" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-page" />
-
-      <div className="relative mx-auto grid min-h-[100svh] max-w-6xl items-center gap-14 px-6 pb-20 pt-28 md:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10">
-        <div>
-          <p className="rise inline-flex items-center gap-2.5 rounded-full border border-[#22c55e]/30 bg-[#22c55e]/10 px-3.5 py-1.5 text-sm text-[#86efac]">
-            <span className="live-dot live-dot-green" aria-hidden />
-            {profile.availability}
-          </p>
-
-          <h1 className="rise mt-6 text-[48px] font-semibold leading-[1.02] tracking-[-0.035em] md:text-[76px]" style={{ '--d': '80ms' }}>
-            Hi, I&apos;m{' '}
-            <span className="bg-gradient-to-r from-cyan-400 to-blue-600 bg-clip-text text-transparent">{profile.firstName}</span>
-          </h1>
-
-          <p className="rise mt-4 min-h-[2.2em] font-mono text-xl text-ink2 md:text-[28px]" style={{ '--d': '160ms' }} aria-label={`I build ${WORDS.join(', ')}`}>
-            <span aria-hidden>
-              <span className="text-muted">I build </span>
-              <span className="text-ink">{typed}</span>
-              <span className="caret" />
-            </span>
-          </p>
-
-          <p className="rise mt-5 max-w-[34rem] text-lg leading-[1.65] text-ink2" style={{ '--d': '240ms' }}>
-            {profile.tagline}
-          </p>
-
-          <div className="rise relative z-30 mt-9 flex flex-wrap items-center gap-3" style={{ '--d': '320ms' }}>
-            <a href="#projects" className="btn-primary">
-              See my projects <HiArrowDown aria-hidden />
-            </a>
-            <CvMenu />
-          </div>
-
-          <ul className="rise mt-9 flex items-center gap-2" style={{ '--d': '400ms' }}>
-            {socials.map(({ href, icon: Icon, label }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={label}
-                  className="grid h-11 w-11 place-items-center rounded-xl border border-line bg-white/[0.03] text-lg text-muted transition-[color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent"
-                >
-                  <Icon aria-hidden />
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
 
-        <Portrait />
+        <ul className="rise -ml-3 mt-4 flex items-center gap-1" style={{ '--d': '320ms' }}>
+          {socials.map(({ href, icon: Icon, label }) => (
+            <li key={label}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label}
+                className="grid h-11 w-11 place-items-center rounded-lg text-xl text-ink2 transition-colors duration-200 hover:text-white"
+              >
+                <Icon aria-hidden />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-
-      <a
-        href="#projects"
-        aria-label="Scroll to projects"
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-ink lg:flex"
-      >
-        scroll
-        <span className="scroll-cue" aria-hidden />
-      </a>
     </section>
   )
 }

@@ -11,34 +11,26 @@ const notes = {
 export default function Skills() {
   return (
     <section id="skills" className="section">
-      <p className="section-kicker reveal">03 / toolbox</p>
-      <h2 className="section-title reveal">Skills</h2>
-      <p className="section-lead reveal">Grouped by the layer they belong to. Hover a tool to see it in colour.</p>
+      <h2 className="section-title reveal">
+        <span>Skills</span>
+      </h2>
+      <p className="section-lead reveal">Grouped by the layer they belong to.</p>
 
-      <div className="mt-12 grid gap-5 md:grid-cols-2">
-        {skillGroups.map((g, gi) => (
-          <div key={g.title} className="panel spot reveal p-6" style={{ '--d': `${gi * 90}ms` }}>
-            <div className="flex items-baseline justify-between gap-3">
-              <h3 className="text-lg font-semibold">{g.title}</h3>
-              <span className="meta">{String(g.items.length).padStart(2, '0')}</span>
+      <div className="mt-12 md:mt-16">
+        {skillGroups.map((g) => (
+          <div key={g.title} className="skill-row reveal grid gap-5 py-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 md:py-10">
+            <div>
+              <h3 className="overflow-hidden pb-1 text-3xl font-semibold tracking-[-0.03em] md:text-5xl">
+                <span>{g.title}</span>
+              </h3>
+              <p className="mt-1 text-muted">{notes[g.title]}</p>
             </div>
-            <p className="mt-1 text-sm text-muted">{notes[g.title]}</p>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {g.items.map((name) => {
-                const t = techIcons[name]
-                const Icon = t?.icon
+            <ul className="flex flex-wrap content-center gap-x-8 gap-y-4">
+              {g.items.map((name, i) => {
+                const { icon: Icon, color } = techIcons[name] ?? {}
                 return (
-                  <li
-                    key={name}
-                    className="group flex h-10 items-center gap-2 rounded-lg border border-line bg-white/[0.03] px-3 text-sm text-ink2 transition-[border-color,color,transform] duration-200 hover:-translate-y-0.5 hover:text-ink"
-                    style={{ '--c': t?.color }}
-                  >
-                    {Icon && (
-                      <Icon
-                        className="text-lg text-muted transition-colors duration-200 group-hover:text-[var(--c)]"
-                        aria-hidden
-                      />
-                    )}
+                  <li key={name} className="flex items-center gap-2.5 text-lg" style={{ '--c': color, '--i': i }}>
+                    {Icon && <Icon className="text-2xl" aria-hidden />}
                     {name}
                   </li>
                 )

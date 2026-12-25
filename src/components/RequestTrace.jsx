@@ -5,8 +5,8 @@ import { useInView } from '../hooks'
 // When it scrolls into view the layers light up one by one, then the JSON answer appears.
 const steps = [
   { layer: 'React', title: 'City search', detail: 'Rabat, Morocco picked from the suggestions', color: '#61dafb' },
-  { layer: 'HTTP', title: 'GET /api/weather?lat=34.01&lon=-6.83', detail: '200 OK in 182 ms', mono: true, color: '#c4b5fd' },
-  { layer: 'Laravel', title: 'WeatherController@show', detail: 'Calls Open-Meteo, returns clean JSON', mono: true, color: '#ff2d20' },
+  { layer: 'HTTP', title: 'GET /api/weather?lat=34.01&lon=-6.83', detail: '200 OK in 182 ms', mono: true, color: '#d5b0b0' },
+  { layer: 'Laravel', title: 'WeatherController@show', detail: 'Calls Open-Meteo, returns clean JSON', mono: true, color: '#ff6a5f' },
   { layer: 'MySQL', title: 'favorites', detail: 'Rabat is saved, 1 row', mono: true, color: '#4ea4d9' },
 ]
 
@@ -30,18 +30,19 @@ export default function RequestTrace() {
       setStep(steps.length + json.length)
       return
     }
-    const t = setInterval(() => setStep((s) => (s >= steps.length + json.length + 6 ? 0 : s + 1)), 420)
+    const t = setInterval(() => setStep((s) => Math.min(s + 1, steps.length + json.length)), 420)
     return () => clearInterval(t)
   }, [inView])
 
   const lines = Math.max(0, step - steps.length)
 
   return (
-    <section id="how" className="section">
-      <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+    <section id="how" className="section on-slate">
+      <h2 className="section-title reveal">
+        <span>One request, every layer</span>
+      </h2>
+      <div className="mt-6 grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div>
-          <p className="section-kicker reveal">02 / how I build</p>
-          <h2 className="section-title reveal">One request, every layer</h2>
           <p className="section-lead reveal">
             I like knowing what happens after a click. Here is a real request from WeatherOS, from the search box to the database and back.
           </p>
@@ -53,7 +54,7 @@ export default function RequestTrace() {
                   step > i ? 'border-line bg-white/[0.04] text-ink' : 'border-transparent text-muted'
                 }`}
               >
-                <span className="h-2 w-2 rounded-full transition-colors duration-300" style={{ background: step > i ? s.color : '#334155' }} />
+                <span className="h-2 w-2 rounded-full transition-colors duration-300" style={{ background: step > i ? s.color : '#6a6a86' }} />
                 {s.layer}
               </li>
             ))}
@@ -63,9 +64,9 @@ export default function RequestTrace() {
         <figure ref={ref} className="panel spot reveal w-full overflow-hidden" aria-label="A WeatherOS request traced from React to MySQL">
           <div className="flex items-center justify-between border-b border-line px-5 py-3">
             <span className="flex items-center gap-2 font-mono text-xs text-muted">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#f87171]/80" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#fbbf24]/80" />
-              <span className="h-2.5 w-2.5 rounded-full bg-accent/80" />
+              <span className="h-2.5 w-2.5 rounded-full bg-raised" />
+              <span className="h-2.5 w-2.5 rounded-full bg-raised" />
+              <span className="h-2.5 w-2.5 rounded-full bg-raised" />
               <span className="ml-2">weatheros / request.log</span>
             </span>
             <span className="meta">{Math.min(step, steps.length)} / 4 layers</span>
@@ -75,7 +76,7 @@ export default function RequestTrace() {
             <span aria-hidden className="absolute bottom-8 left-[29px] top-8 w-px bg-line" />
             <span
               aria-hidden
-              className="absolute left-[29px] top-8 w-px bg-gradient-to-b from-accent to-sky transition-[height] duration-500 ease-out"
+              className="absolute left-[29px] top-8 w-px bg-accent transition-[height] duration-500 ease-out"
               style={{ height: `calc((100% - 64px) * ${Math.min(Math.max(step - 1, 0), steps.length - 1) / (steps.length - 1)})` }}
             />
             {steps.map((s, i) => {
@@ -85,9 +86,9 @@ export default function RequestTrace() {
                   <span
                     aria-hidden
                     className="mt-1.5 h-2.5 w-2.5 justify-self-center rounded-full border-2 transition-[background-color,box-shadow] duration-300"
-                    style={{ borderColor: s.color, background: on ? s.color : '#0b1222', boxShadow: on ? `0 0 12px ${s.color}` : 'none' }}
+                    style={{ borderColor: s.color, background: on ? s.color : '#242750', boxShadow: on ? `0 0 12px ${s.color}` : 'none' }}
                   />
-                  <span className="pt-0.5 font-mono text-xs" style={{ color: on ? s.color : '#94a3b8' }}>
+                  <span className="pt-0.5 font-mono text-xs" style={{ color: on ? s.color : '#aeacb8' }}>
                     {s.layer}
                   </span>
                   <span className="min-w-0">
@@ -103,8 +104,8 @@ export default function RequestTrace() {
             <code>
               {json.slice(0, lines).map(([k, v, end], i) => (
                 <span key={i} className="block">
-                  <span className={k.includes('"') ? 'text-syntax' : 'text-muted'}>{k}</span>
-                  {v && <span className={v.startsWith('"') ? 'text-[#86efac]' : 'text-sky'}>{v}</span>}
+                  <span className={k.includes('"') ? 'text-accent' : 'text-muted'}>{k}</span>
+                  {v && <span className={v.startsWith('"') ? 'text-ink' : 'text-ink2'}>{v}</span>}
                   {end && <span className="text-muted">{end}</span>}
                 </span>
               ))}

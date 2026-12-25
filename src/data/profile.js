@@ -5,8 +5,9 @@ export const profile = {
   firstName: 'Reda',
   role: 'Fullstack Developer',
   roles: ['Fullstack Developer', 'React Developer', 'Laravel Developer'],
+  headline: 'Junior fullstack developer',
   tagline:
-    'Junior fullstack developer. I build complete web apps, from the React interface to the Laravel API and the MySQL database behind it, and I\'m ready to join a team and ship real features.',
+    'I build complete web apps, from the React interface to the Laravel API and the MySQL database behind it.',
   // Formspree form ID, e.g. 'xyzabcde' (from https://formspree.io/f/xyzabcde). Leave empty to use the email-app fallback.
   formspreeId: 'mwlbrooe',
   availability: 'Open to junior developer roles',
@@ -104,7 +105,7 @@ export const projects = [
   {
     title: 'This Portfolio',
     summary:
-      'The site you are looking at: a dark single-page portfolio with a typing hero, pointer spotlights, an animated request trace, a CV picker and a working contact form.',
+      'The site you are looking at: a single-page portfolio with a layered portrait hero, pointer spotlights, an animated request trace, a CV picker and a working contact form.',
     highlights: [
       'Built with React, Vite and Tailwind CSS, fully responsive and keyboard friendly',
       'English and French CV picker, so a recruiter downloads the right one',

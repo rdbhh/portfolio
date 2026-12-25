@@ -3,7 +3,7 @@ import { HiArrowDownTray, HiChevronDown } from 'react-icons/hi2'
 import { profile } from '../data/profile'
 
 // Button that lets the visitor choose the English or the French CV.
-export default function CvMenu({ label = 'Download CV', className = 'btn-ghost', align = 'left' }) {
+export default function CvMenu({ label = 'Download CV', className = 'btn-ghost', align = 'left', menuClassName = '' }) {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
 
@@ -29,7 +29,7 @@ export default function CvMenu({ label = 'Download CV', className = 'btn-ghost',
       {open && (
         <ul
           role="menu"
-          className={`absolute z-50 mt-2 w-52 rounded-xl border border-line bg-card p-1 shadow-float ${align === 'right' ? 'right-0' : 'left-0'}`}
+          className={`absolute z-50 mt-2 w-52 rounded-xl border border-line bg-card p-1 shadow-float ${align === 'right' ? 'right-0' : 'left-0'} ${menuClassName}`}
         >
           {profile.cvs.map((cv) => (
             <li key={cv.code} role="none">

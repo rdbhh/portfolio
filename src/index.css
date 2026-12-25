@@ -2,9 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --page: 26 29 70;
+  --card: 36 39 80;
+  --raised: 59 59 94;
+  --ink: 244 240 235;
+  --ink2: 200 198 202;
+  --muted: 174 172 184;
+  --accent: 213 176 176;
+}
+/* Section colors. The spread shadow carries the color to the screen edges past .section's max width. */
+.on-slate,
+.on-cream {
+  background: rgb(var(--band));
+  box-shadow: 0 0 0 100vmax rgb(var(--band));
+  clip-path: inset(0 -100vmax);
+}
+.on-slate {
+  --band: 59 59 94;
+}
+.on-cream,
+.on-rose {
+  --ink: 26 29 70;
+  --ink2: 59 59 94;
+  --muted: 92 92 122;
+  --accent: 59 59 94;
+  --page: 244 240 235;
+  color: rgb(var(--ink));
+  color-scheme: light;
+}
+.on-cream {
+  --band: 244 240 235;
+}
+/* For cards, not whole sections. */
+.on-rose {
+  --card: 213 176 176;
+  --raised: 228 205 202;
+  background: rgb(var(--card));
+}
+
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4rem;
   overflow-x: clip;
   color-scheme: dark;
 }
@@ -15,37 +54,34 @@ body {
 }
 
 ::selection {
-  background: rgb(34 197 94 / 0.35);
-  color: #f8fafc;
+  background: rgb(213 176 176 / 0.35);
+  color: #f4f0eb;
 }
 
 :focus-visible {
-  outline: 2px solid #22c55e;
+  outline: 2px solid rgb(var(--accent));
   outline-offset: 2px;
   border-radius: 6px;
 }
 
 @layer components {
   .section {
-    @apply relative mx-auto w-full max-w-6xl px-6 py-20 md:px-8 md:py-28;
-  }
-  .section-kicker {
-    @apply mb-3 flex items-center gap-2 font-mono text-sm text-accent;
+    @apply relative mx-auto w-full max-w-[1760px] px-6 py-20 md:px-8 md:py-32 lg:px-[4vw];
   }
   .section-title {
-    @apply text-[30px] font-semibold leading-tight tracking-[-0.02em] text-ink md:text-[40px];
+    @apply overflow-hidden text-balance pb-[0.14em] text-[clamp(42px,6.4vw,92px)] font-semibold leading-[0.98] tracking-[-0.04em] text-ink;
   }
   .section-lead {
     @apply mt-4 max-w-xl text-[17px] text-ink2;
   }
   .btn-primary {
-    @apply relative inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent px-6 text-[15px] font-semibold text-[#03140a] shadow-glow transition-[background-color,transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#4ade80] active:translate-y-0 active:scale-[0.98];
+    @apply relative inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent px-6 text-[15px] font-semibold text-page shadow-glow transition-[background-color,transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:bg-ink active:translate-y-0 active:scale-[0.98];
   }
   .btn-ghost {
-    @apply inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-line bg-white/[0.03] px-6 text-[15px] font-medium text-ink backdrop-blur transition-[background-color,border-color,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-[rgb(148_163_184/0.35)] hover:bg-white/[0.06] active:translate-y-0 active:scale-[0.98];
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-line bg-white/[0.03] px-6 text-[15px] font-medium text-ink backdrop-blur transition-[background-color,border-color,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-[rgb(244_240_235/0.35)] hover:bg-white/[0.06] active:translate-y-0 active:scale-[0.98];
   }
   .btn-sm {
-    @apply h-9 rounded-lg px-4 text-sm;
+    @apply h-11 rounded-lg px-4 text-sm md:h-9;
   }
   .panel {
     @apply rounded-2xl border border-line bg-card/80 shadow-soft backdrop-blur;
@@ -70,7 +106,7 @@ body {
   z-index: -1;
   border-radius: inherit;
   padding: 1px;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -20%), rgb(34 197 94 / 0.55), rgb(56 189 248 / 0.25) 35%, transparent 60%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -20%), rgb(213 176 176 / 0.55), transparent 60%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -83,7 +119,7 @@ body {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, -20%), rgb(34 197 94 / 0.07), transparent 55%);
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, -20%), rgb(213 176 176 / 0.07), transparent 55%);
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
@@ -93,101 +129,100 @@ body {
   opacity: 1;
 }
 
-/* ---------- Hero background: aurora and a fading grid ---------- */
-.aurora {
-  position: absolute;
-  inset: 0;
+/* ---------- Hero: the name sits between the wall and the portrait ---------- */
+/* --fs     size of the giant name
+   --seen   how much of the name stays above the hair
+   --ph     portrait height (the hair starts 8.4% down the image) */
+.hero {
+  --h: max(100svh, 780px);
+  --top: 84px;
+  --fs: 29vw;
+  --seen: calc(var(--fs) * 1.42);
+  --ph: 132vw;
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  pointer-events: none;
+  min-height: var(--h);
+  display: flex;
+  align-items: flex-end;
+  background:
+    radial-gradient(70% 90% at 58% 40%, #3b3b5e 0%, rgb(59 59 94 / 0) 75%),
+    linear-gradient(100deg, #1a1d46 0%, #3b3b5e 55%, #2a2b52 100%);
 }
-.aurora span {
+.hero-name {
   position: absolute;
-  border-radius: 9999px;
-  filter: blur(90px);
-  opacity: 0.55;
-  will-change: transform;
+  z-index: 1;
+  top: var(--top);
+  left: 5vw;
+  display: flex;
+  flex-direction: column;
+  font-size: var(--fs);
+  font-weight: 600;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  color: #f4f0eb;
+  animation: name-drop 2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.aurora span:nth-child(1) {
-  width: 46vw; height: 46vw; left: 38%; top: -18%;
-  background: radial-gradient(circle, #16a34a 0%, transparent 65%);
-  animation: drift-a 14s ease-in-out infinite alternate;
+/* Entrance: the name drops in while the portrait slides in.
+   useHeroReplay (hooks.js) plays it again on logo clicks and when scrolling back up.
+   It waits for the portrait to load (.is-ready) so the slide is never missed. */
+@keyframes name-drop {
+  from { transform: translateY(calc(-100% - var(--top))); }
+  to { transform: none; }
 }
-.aurora span:nth-child(2) {
-  width: 40vw; height: 40vw; left: 62%; top: 22%;
-  background: radial-gradient(circle, #0ea5e9 0%, transparent 65%);
-  animation: drift-b 18s ease-in-out infinite alternate;
+@keyframes person-slide {
+  from { transform: translateX(100%); }
+  to { transform: none; }
 }
-.aurora span:nth-child(3) {
-  width: 34vw; height: 34vw; left: -8%; top: 40%;
-  background: radial-gradient(circle, #0d9488 0%, transparent 65%);
-  opacity: 0.35;
-  animation: drift-a 22s ease-in-out infinite alternate-reverse;
+.hero:not(.is-ready) .hero-name,
+.hero:not(.is-ready) .hero-person {
+  animation-play-state: paused;
 }
-@keyframes drift-a {
-  to { transform: translate3d(-8vw, 6vh, 0) scale(1.12); }
+/* The arm is cropped by the photo, so the portrait always touches the right edge. */
+.hero-person {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  top: calc(var(--top) + var(--seen) - var(--ph) * 0.084);
+  height: var(--ph);
+  width: auto;
+  max-width: none;
+  mask-image: linear-gradient(#000 75%, transparent); /* no visible edge where the photo ends */
+  animation: person-slide 2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  pointer-events: none;
+  user-select: none;
 }
-@keyframes drift-b {
-  to { transform: translate3d(6vw, -8vh, 0) scale(0.9); }
-}
-.grid-bg {
+.hero-shade {
   position: absolute;
   inset: 0;
+  z-index: 3;
   pointer-events: none;
-  background-image:
-    linear-gradient(rgb(148 163 184 / 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(148 163 184 / 0.07) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
+  background: linear-gradient(to top, #1a1d46 0%, rgb(26 29 70 / 0.9) 26%, rgb(26 29 70 / 0.55) 38%, transparent 50%);
 }
-.hero-glow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(600px circle at var(--hx, 70%) var(--hy, 40%), rgb(34 197 94 / 0.09), transparent 60%);
+.hero-copy {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding-bottom: 16px;
 }
-
-/* ---------- Portrait ---------- */
-/* A light runs around the photo frame */
-@property --angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero { --h: max(100svh, 1000px); --ph: 90vw; }
 }
-.frame {
-  background: conic-gradient(from var(--angle), rgb(148 163 184 / 0.18) 0 60%, #22c55e 75%, #38bdf8 85%, rgb(148 163 184 / 0.18) 95%);
-  animation: frame-spin 6s linear infinite;
-}
-@keyframes frame-spin {
-  to { --angle: 360deg; }
-}
-.ring {
-  position: absolute;
-  border-radius: 9999px;
-  background: conic-gradient(from 0deg, transparent 0 55%, rgb(56 189 248 / 0.9) 70%, rgb(56 189 248 / 0.9) 82%, transparent 92%);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
-  animation: spin 9s linear infinite;
-}
-.ring-dashed {
-  position: absolute;
-  border-radius: 9999px;
-  border: 1px dashed rgb(148 163 184 / 0.22);
-  animation: spin 40s linear infinite reverse;
-}
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-.float-y {
-  animation: float-y 6s ease-in-out infinite;
-}
-.float-y-slow {
-  animation: float-y 8s ease-in-out infinite;
-  animation-delay: -2s;
-}
-@keyframes float-y {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+@media (min-width: 1024px) {
+  .hero {
+    --h: max(100svh, 640px);
+    --top: 92px;
+    --fs: min(17.6vw, 40svh);
+    --seen: calc(var(--fs) * 0.62);
+    --ph: calc((var(--h) - var(--top) - var(--seen)) / 0.916 + 2px);
+  }
+  .hero-name { left: 3.6vw; flex-direction: row; gap: 0.2em; }
+  .hero-shade {
+    background:
+      linear-gradient(to top, #1a1d46 0%, transparent 22%);
+  }
+  .hero-copy { padding-bottom: 60px; }
 }
 
 /* ---------- Live dot and typing caret ---------- */
@@ -196,19 +231,15 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 9999px;
-  background: #22c55e;
+  background: #d5b0b0;
 }
 .live-dot::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: #22c55e;
+  background: #d5b0b0;
   animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-.live-dot-green,
-.live-dot-green::after {
-  background: #22c55e;
 }
 @keyframes ping {
   75%, 100% { transform: scale(2.6); opacity: 0; }
@@ -219,7 +250,7 @@ body {
   height: 1.1em;
   margin-left: 2px;
   vertical-align: -0.15em;
-  background: #22c55e;
+  background: #d5b0b0;
   animation: blink 1s steps(1) infinite;
 }
 @keyframes blink {
@@ -249,41 +280,23 @@ body {
   height: 1px;
   width: 22px;
   overflow: hidden;
-  background: rgb(148 163 184 / 0.25);
+  background: rgb(244 240 235 / 0.25);
 }
 .trail-line::after {
   content: '';
   position: absolute;
   inset: 0;
   width: 60%;
-  background: linear-gradient(90deg, transparent, #22c55e, transparent);
+  background: linear-gradient(90deg, transparent, #d5b0b0, transparent);
+  transform: translateX(-100%);
+}
+.spot:hover .trail-line::after {
   animation: trail 2.2s linear infinite;
   animation-delay: var(--d, 0s);
 }
 @keyframes trail {
   from { transform: translateX(-100%); }
   to { transform: translateX(200%); }
-}
-
-/* Scroll cue under the hero */
-.scroll-cue {
-  position: relative;
-  width: 1px;
-  height: 40px;
-  overflow: hidden;
-  background: rgb(148 163 184 / 0.2);
-}
-.scroll-cue::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  height: 40%;
-  background: linear-gradient(180deg, transparent, #22c55e);
-  animation: cue 1.8s ease-in-out infinite;
-}
-@keyframes cue {
-  from { transform: translateY(-100%); }
-  to { transform: translateY(250%); }
 }
 
 /* ---------- Scroll reveal, visible by default without JavaScript ---------- */
@@ -311,20 +324,117 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .aurora span, .frame, .ring, .ring-dashed, .float-y, .float-y-slow, .live-dot::after,
-  .caret, .marquee-track, .trail-line::after, .rise, .scroll-cue::after {
+  .hero-name, .hero-person, .live-dot::after, .caret, .marquee-track, .trail-line::after, .rise {
     animation: none !important;
   }
 }
 
-/* A project taking over the big spot fades and slides up */
-.swap-in {
-  animation: swap-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* ---------- One entrance per section, each from behind an edge like the hero name ---------- */
+.js :is(.section-title, .skill-row, .rows).reveal {
+  opacity: 1;
+  transform: none;
 }
-@keyframes swap-in {
-  from { opacity: 0; transform: translateY(14px) scale(0.985); }
-  to { opacity: 1; transform: none; }
+.section-title > span,
+.skill-row h3 > span {
+  display: block;
 }
+.js .section-title > span,
+.js .skill-row h3 > span {
+  transform: translateY(115%);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.js .in.section-title > span,
+.js .in.skill-row h3 > span {
+  transform: none;
+}
+
+/* Skills: the rule draws, the layer rises from behind it, then its tools light up in turn. */
+.skill-row {
+  position: relative;
+}
+.skill-row::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: rgb(244 240 235 / 0.3);
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.js .skill-row:not(.in)::before {
+  transform: scaleX(0);
+}
+.skill-row svg {
+  color: var(--c);
+  transition: color 0.5s ease calc(0.35s + var(--i) * 70ms);
+}
+.js .skill-row:not(.in) svg {
+  color: #6a6a86;
+}
+
+/* Contact: the channels arrive from the right, like the portrait. */
+.js .rows > li {
+  transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i) * 70ms);
+}
+.js .rows:not(.in) > li {
+  opacity: 0;
+  transform: translateX(80px);
+}
+
+/* Projects: clicking a card sends its screenshot flying to the big spot. */
+header {
+  view-transition-name: nav; /* keeps the menu above the flying screenshot */
+}
+::view-transition-group(*) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Scroll-linked, where supported: the big screenshot lies flat as it arrives, the statement lights up word by word, the path draws. */
+.path-line {
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lay-flat {
+      animation: lay-flat linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    .statement {
+      view-timeline: --statement;
+    }
+    .statement > span {
+      animation: read linear both;
+      animation-timeline: --statement;
+      animation-range: cover calc(18% + var(--at) * 32%) cover calc(24% + var(--at) * 32%);
+    }
+    .path {
+      view-timeline: --path;
+    }
+    .path-line {
+      animation: draw-down linear both;
+      animation-timeline: --path;
+      animation-range: entry 40% cover 55%;
+    }
+  }
+}
+@keyframes lay-flat {
+  from { transform: perspective(1200px) rotateX(24deg) scale(0.92); }
+  to { transform: perspective(1200px) rotateX(0) scale(1); }
+}
+@keyframes read {
+  from { opacity: 0.2; }
+}
+@keyframes draw-down {
+  from { transform: scaleY(0); }
+  to { transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .swap-in { animation: none; }
+  .js :is(.section-title > span, .skill-row h3 > span, .skill-row::before, .rows > li) {
+    transform: none !important;
+    transition: opacity 0.3s ease;
+  }
 }

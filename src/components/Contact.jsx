@@ -12,7 +12,7 @@ const channels = [
 ].filter((c) => c.href)
 
 const field =
-  'w-full rounded-lg border border-line bg-page px-3.5 py-2.5 text-[15px] text-ink placeholder-muted outline-none transition-colors duration-150 hover:border-[rgb(148_163_184/0.3)] focus:border-accent focus:bg-card disabled:opacity-60'
+  'w-full rounded-lg border border-line bg-ink px-3.5 py-2.5 text-[15px] text-page placeholder-[#aeacb8] outline-none [color-scheme:dark] transition-shadow duration-150 focus:ring-2 focus:ring-page disabled:opacity-60'
 
 const empty = { name: '', email: '', message: '', _gotcha: '' }
 
@@ -60,14 +60,15 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section">
-      <p className="section-kicker reveal">05 / contact</p>
-      <h2 className="section-title reveal">Let&apos;s work together</h2>
+      <h2 className="section-title reveal">
+        <span>Let&apos;s work together</span>
+      </h2>
       <p className="section-lead reveal">
         I&apos;m open to junior developer roles and happy to talk about a project. Send a message and I&apos;ll reply by email.
       </p>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-        <form onSubmit={submit} className="panel spot reveal p-5 md:p-8">
+        <form onSubmit={submit} className="panel on-rose spot reveal p-5 md:p-8">
           {status === 'success' ? (
             <div role="status" className="flex flex-col items-start gap-3 py-8">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/15 text-xl text-accent">
@@ -133,26 +134,26 @@ export default function Contact() {
               />
 
               {status === 'error' && (
-                <p role="alert" className="rounded-lg border border-[#f87171]/30 bg-[#f87171]/10 px-3.5 py-2.5 text-sm text-[#fca5a5]">
+                <p role="alert" className="rounded-lg border border-[#7f1d1d]/40 bg-page px-3.5 py-2.5 text-sm text-[#7f1d1d]">
                   {error} You can also email me at {profile.links.email}.
                 </p>
               )}
 
-              <button type="submit" disabled={sending} className="btn-primary w-full disabled:cursor-wait disabled:opacity-70 sm:w-auto">
+              <button type="submit" disabled={sending} className="btn-primary w-full bg-page text-accent hover:bg-accent hover:text-page disabled:cursor-wait disabled:opacity-70 sm:w-auto">
                 {sending ? 'Sending' : 'Send message'}
               </button>
             </div>
           )}
         </form>
 
-        <ul className="panel reveal divide-y divide-line self-start">
-          {channels.map(({ key, icon: Icon, label, value, href }) => (
-            <li key={key}>
+        <ul className="rows panel on-rose reveal divide-y divide-line self-start">
+          {channels.map(({ key, icon: Icon, label, value, href }, i) => (
+            <li key={key} style={{ '--i': i }}>
               <a
                 href={href}
                 target={key === 'email' ? undefined : '_blank'}
                 rel="noreferrer"
-                className="grid grid-cols-[18px_88px_minmax(0,1fr)] items-center gap-3 px-5 py-4 transition-colors duration-150 first:rounded-t-2xl last:rounded-b-2xl hover:bg-raised"
+                className="grid grid-cols-[18px_72px_minmax(0,1fr)] items-center gap-3 px-4 sm:grid-cols-[18px_88px_minmax(0,1fr)] sm:px-5 py-4 transition-colors duration-150 first:rounded-t-2xl last:rounded-b-2xl hover:bg-raised"
               >
                 <Icon className="text-lg text-muted" aria-hidden />
                 <span className="text-sm text-ink2">{label}</span>

@@ -18,5 +18,5 @@ export const techIcons = {
   MongoDB: { icon: SiMongodb, color: '#47a248' },
   'Git and GitHub': { icon: FaGithub, color: '#f8fafc' },
   Jira: { icon: FaJira, color: '#2684ff' },
-  Scrum: { icon: HiArrowPath, color: '#22c55e' },
+  Scrum: { icon: HiArrowPath, color: '#d5b0b0' },
 }
