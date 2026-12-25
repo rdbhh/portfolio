@@ -166,6 +166,17 @@ export default function Projects() {
               >
                 View details <HiArrowUp aria-hidden />
               </button>
+              {p.live && (
+                <a
+                  href={p.live}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="btn-primary btn-sm"
+                >
+                  Live demo <HiArrowTopRightOnSquare aria-hidden />
+                </a>
+              )}
               {p.github && (
                 <a
                   href={p.github}
