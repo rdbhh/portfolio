@@ -5,6 +5,10 @@
 </p>
 
 <p align="center">
+  <a href="https://reda-bouich.vercel.app/"><strong>See it live</strong></a>
+</p>
+
+<p align="center">
   <img alt="React" src="https://img.shields.io/badge/React_18-0b1222?style=for-the-badge&logo=react&logoColor=61dafb" />
   <img alt="Vite" src="https://img.shields.io/badge/Vite_6-0b1222?style=for-the-badge&logo=vite&logoColor=a78bfa" />
   <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-0b1222?style=for-the-badge&logo=tailwindcss&logoColor=38bdf8" />
