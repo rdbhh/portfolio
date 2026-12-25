@@ -115,7 +115,7 @@ export const projects = [
     layers: ['React', 'Tailwind CSS', 'Formspree'],
     images: ['/projects/portfolio-hero.png', '/projects/portfolio-skills.png', '/projects/portfolio-contact.png'],
     github: 'https://github.com/rdbhh/portfolio',
-    live: 'https://reda-bouich.vercel.app/',
+    live: '',
   },
 ]
 
