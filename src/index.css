@@ -152,30 +152,36 @@ body {
 .hero-name {
   position: absolute;
   z-index: 1;
-  top: var(--top);
-  left: 5vw;
-  display: flex;
-  flex-direction: column;
-  font-size: var(--fs);
-  font-weight: 600;
-  line-height: 0.8;
-  letter-spacing: -0.045em;
-  white-space: nowrap;
-  color: #f4f0eb;
-  animation: name-drop 2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-/* Entrance: the name drops in while the portrait slides in.
+/* Top bar: the box waits empty and see-through until the giant logo arrives, then the name sits beside it. */
+.bar-box {
+  opacity: var(--docked, 0);
+}
+.bar-logo {
+  visibility: hidden;
+}
+.logo-docked .bar-logo {
+  visibility: visible;
+}
+.bar-name {
+  opacity: 0;
+  transform: translateX(calc((var(--docked, 0) - 1) * 42px));
+  transition: opacity 0.2s;
+}
+.name-in-bar .bar-name,
+.bar-name.is-shown {
+  opacity: 1;
+}
+/* Entrance: the portrait slides in while the name drops in (nameIntro.js).
    useHeroReplay (hooks.js) plays it again on logo clicks and when scrolling back up.
    It waits for the portrait to load (.is-ready) so the slide is never missed. */
-@keyframes name-drop {
-  from { transform: translateY(calc(-100% - var(--top))); }
-  to { transform: none; }
-}
 @keyframes person-slide {
   from { transform: translateX(100%); }
   to { transform: none; }
 }
-.hero:not(.is-ready) .hero-name,
 .hero:not(.is-ready) .hero-person {
   animation-play-state: paused;
 }
@@ -217,7 +223,6 @@ body {
     --seen: calc(var(--fs) * 0.62);
     --ph: calc((var(--h) - var(--top) - var(--seen)) / 0.916 + 2px);
   }
-  .hero-name { left: 3.6vw; flex-direction: row; gap: 0.2em; }
   .hero-shade {
     background:
       linear-gradient(to top, #1a1d46 0%, transparent 22%);
@@ -324,7 +329,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .hero-name, .hero-person, .live-dot::after, .caret, .marquee-track, .trail-line::after, .rise {
+  .hero-person, .live-dot::after, .caret, .marquee-track, .trail-line::after, .rise {
     animation: none !important;
   }
 }

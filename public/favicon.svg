@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#1a1d46" />
-  <text x="16" y="21.5" text-anchor="middle" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="16" font-weight="700" fill="#d5b0b0">RB</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-168.5 -40 320 320">
+  <rect x="-168.5" y="-40" width="320" height="320" rx="70" fill="#1a1d46" />
+  <path fill="#d5b0b0" fill-rule="evenodd" d="M-7 0L-62 0L-118 56L-48 126L-33 126L-33 240L-7 240ZM-33 26L-51.23 26L-81.23 56L-37.23 100L-33 100ZM7 0L62 0L118 56L61 113L126 178L64 240L7 240ZM33 26L51.23 26L81.23 56L37.23 100L33 100ZM33 126L37.23 126L89.23 178L53.23 214L33 214Z" />
+  <path fill="#f4f0eb" d="M-42 135L-71.38 135L-129.13 240L-99.75 240Z" />
 </svg>
