@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-168.5 -40 320 320">
-  <rect x="-168.5" y="-40" width="320" height="320" rx="70" fill="#1a1d46" />
-  <path fill="#d5b0b0" fill-rule="evenodd" d="M-7 0L-62 0L-118 56L-48 126L-33 126L-33 240L-7 240ZM-33 26L-51.23 26L-81.23 56L-37.23 100L-33 100ZM7 0L62 0L118 56L61 113L126 178L64 240L7 240ZM33 26L51.23 26L81.23 56L37.23 100L33 100ZM33 126L37.23 126L89.23 178L53.23 214L33 214Z" />
-  <path fill="#f4f0eb" d="M-42 135L-71.38 135L-129.13 240L-99.75 240Z" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-156 -40 320 320">
+  <rect x="-156" y="-40" width="320" height="320" rx="70" fill="#1a1d46" />
+  <path fill="#d5b0b0" fill-rule="evenodd" d="M-7 0H-62A63 63 0 0 0 -62 126H-33V240H-7ZM-33 26H-62A37 37 0 0 0 -62 100H-33ZM7 0H62A63 63 0 0 1 102.31 111.41A70 70 0 0 1 64 240H7ZM33 26H62A37 37 0 0 1 62 100H33ZM33 126H64A44 44 0 0 1 64 214H33Z" />
+  <path fill="#f4f0eb" d="M-39 135L-68.38 135L-126.13 240L-96.75 240Z" />
 </svg>

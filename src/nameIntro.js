@@ -14,12 +14,8 @@ const t = 26,
   k = t * Math.SQRT2,
   yu = 56,
   xu = 118,
-  xl = 126,
-  yl = 178,
-  fb = 64
-const yn = (xu + yu - (xl - yl)) / 2,
-  wt = yn - t / 2,
-  wb = yn + t / 2
+  wt = 100,
+  wb = 126
 const P = (a) => 'M' + a.map((q) => q[0].toFixed(2) + ' ' + q[1].toFixed(2)).join('L') + 'Z'
 export const mix = (a, b, p) => a + (b - a) * p
 export const clamp = (x) => Math.max(0, Math.min(1, x))
@@ -27,45 +23,12 @@ const out = (x) => 1 - (1 - clamp(x)) ** 4
 const inOut = (x) => ((x = clamp(x)), x < 0.5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2)
 
 // Logo pieces, right-hand side. The R is the same drawing mirrored.
-const COUNTER_U = [
-  [e, t],
-  [f - k + t, t],
-  [xu - k, yu],
-  [xu + yu - k - wt, wt],
-  [e, wt],
-]
-const COUNTER_L = [
-  [e, wb],
-  [wb + xl - yl - k, wb],
-  [xl - k, yl],
-  [xl + yl - k - H + t, H - t],
-  [e, H - t],
-]
-const R_BODY =
-  P([
-    [s, 0],
-    [f, 0],
-    [xu, yu],
-    [xu + yu - wb, wb],
-    [e, wb],
-    [e, H],
-    [s, H],
-  ]) + P(COUNTER_U)
+const R_BODY = 'M7 0H62A63 63 0 0 1 62 126H33V240H7ZM33 26H62A37 37 0 0 1 62 100H33Z'
 const B_BODY =
-  P([
-    [s, 0],
-    [f, 0],
-    [xu, yu],
-    [xu + yu - yn, yn],
-    [xl, yl],
-    [fb, H],
-    [s, H],
-  ]) +
-  P(COUNTER_U) +
-  P(COUNTER_L)
+  'M7 0H62A63 63 0 0 1 102.31 111.41A70 70 0 0 1 64 240H7ZM33 26H62A37 37 0 0 1 62 100H33ZM33 126H64A44 44 0 0 1 64 214H33Z'
 const y0 = wb + 9,
   lw = t * 1.13,
-  x0 = e + 9,
+  x0 = e + 6,
   sl = 0.55
 const LEG = [
   [x0, y0],
@@ -75,38 +38,46 @@ const LEG = [
 ]
 const LEG_W = x0 + lw + (H - y0) * sl
 const mirror = (a) => a.map(([x, y]) => [-x, y])
-// a = 0 is a bare bracket, a = 1 is the same bracket with its arms reaching the stem
-const bracket = (a, g) => {
-  const j = e - 1,
-    w = xu + yu - wb,
-    v = xu + yu - k - wt,
-    z = f - k + t
-  return P(
-    [
-      [mix(f, j, a), 0],
-      [f, 0],
-      [xu, yu],
-      [w, wb],
-      [mix(w, j, a), wb],
-      [mix(v, j, a), wt],
-      [v, wt],
-      [xu - k, yu],
-      [z, t],
-      [mix(z, j, a), t],
-    ].map(([x, y]) => [g * x, y]),
-  )
+// n points spread evenly along a line of corners
+const spread = (a, n) => {
+  const d = a.slice(1).map((q, i) => Math.hypot(q[0] - a[i][0], q[1] - a[i][1]))
+  const all = d.reduce((x, y) => x + y)
+  return Array.from({ length: n }, (_, i) => {
+    let r = (all * i) / (n - 1),
+      j = 0
+    while (j < d.length - 1 && r > d[j]) r -= d[j++]
+    const p = Math.min(r / d[j], 1)
+    return [mix(a[j][0], a[j + 1][0], p), mix(a[j][1], a[j + 1][1], p)]
+  })
 }
+// One edge of the round bowl: radius r, starting at height y on the stem
+const bowl = (r, y) => [
+  [e - 1, y],
+  ...Array.from({ length: 33 }, (_, i) => {
+    const a = (Math.PI * i) / 32
+    return [f + r * Math.sin(a), 63 - r * Math.cos(a)]
+  }),
+  [e - 1, 126 - y],
+]
+const N = 41
+const SHARP = [
+  ...spread([[f, 0], [xu, yu], [xu + yu - wb, wb]], N),
+  ...spread([[xu + yu - k - wt, wt], [xu - k, yu], [f - k + t, t]], N),
+]
+const ROUND = [...spread(bowl(63, 0), N), ...spread(bowl(37, 26).reverse(), N)]
+// a = 0 is a sharp bracket, a = 1 is the round bowl of the R and the B: the bracket bends into the letter
+const bracket = (a, g) => P(SHARP.map(([x, y], i) => [g * mix(x, ROUND[i][0], a), mix(y, ROUND[i][1], a)]))
 
-// Small letters in the logo's language: 26 thick, 45 degree cuts, round letters are built from < and >.
+// Small letters in the logo's language: 26 thick, round curves.
 const SMALL = {
-  a: [138, 'M118 83H90.4L18.4 155L90.4 227H118M125 70V240'],
-  c: [120, 'M120 83H90.4L18.4 155L90.4 227H120'],
-  d: [138, 'M118 83H90.4L18.4 155L90.4 227H118M125 0V240'],
-  e: [142, 'M130 227H90.4L18.4 155L90.4 83H98L129 114V155H32'],
-  h: [122, 'M13 0V240M13 83H75L109 117V240'],
+  a: [146, 'M133 83H85A72 72 0 0 0 85 227H133M133 70V240'],
+  c: [140, 'M135.9 104.1A72 72 0 1 0 135.9 205.9'],
+  d: [146, 'M133 83H85A72 72 0 0 0 85 227H133M133 0V240'],
+  e: [170, 'M13 155H157A72 72 0 1 0 137 205'],
+  h: [146, 'M13 0V240M13 143A60 60 0 0 1 133 143V240'],
   i: [26, 'M13 70V240M13 20V46'],
-  o: [189, 'M18.4 155L90.4 83H98.6L170.6 155L98.6 227H90.4Z'],
-  u: [122, 'M13 70V193L47 227H102M109 70V240'],
+  o: [170, 'M13 155A72 72 0 1 1 157 155A72 72 0 1 1 13 155Z'],
+  u: [146, 'M13 70V167A60 60 0 0 0 133 167M133 70V240'],
 }
 
 const GAP = 22,
@@ -125,7 +96,7 @@ export function createNameIntro(svg, name, getLayout) {
   svg.replaceChildren()
   const words = name.split(' ').map((w) =>
     [...w].map((c, i) => {
-      if (!i) return { w: c === 'R' ? LEG_W - s : xl - s, cap: c }
+      if (!i) return { w: c === 'R' ? LEG_W - s : 134 - s, cap: c }
       const [w0, d] = SMALL[c] ?? [0, '']
       return { w: w0, n: el({ d, fill: 'none', stroke: `rgb(${CREAM})`, 'stroke-width': t, 'stroke-miterlimit': 8 }) }
     }),
