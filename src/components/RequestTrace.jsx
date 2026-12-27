@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useInView } from '../hooks'
+import Lettering from './Lettering'
 
 // One real request from WeatherOS, followed through every layer Reda builds.
 // When it scrolls into view the layers light up one by one, then the JSON answer appears.
@@ -42,45 +43,43 @@ export default function RequestTrace() {
   return (
     <section id="how" className="section on-slate">
       <h2 className="section-title reveal">
-        <span>One request, every layer</span>
+        <Lettering code text="How I build" />
       </h2>
+      <p className="section-sub reveal">One request, every layer</p>
       <div className="mt-6 grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div>
           <p className="section-lead reveal">
             I like knowing what happens after a click. Here is a real request from WeatherOS, from the search box to the database and back.
           </p>
-          <ul className="reveal mt-8 grid grid-cols-2 gap-3 text-sm">
+          <ul className="reveal bowl-grid mt-8 grid max-w-md grid-cols-2 gap-1.5 text-base font-medium">
             {steps.map((s, i) => (
               <li
                 key={s.layer}
-                className={`flex items-center gap-2 rounded-lg border px-3 py-2 transition-colors duration-300 ${
-                  step > i ? 'border-line bg-white/[0.04] text-ink' : 'border-transparent text-muted'
+                className={`flex items-center gap-3 px-6 py-5 transition-colors duration-300 ${
+                  step > i ? 'bg-accent text-[#1a1d46]' : 'bg-white/[0.06] text-ink2'
                 }`}
               >
-                <span className="h-2 w-2 rounded-full transition-colors duration-300" style={{ background: step > i ? s.color : '#6a6a86' }} />
+                <span aria-hidden className="slash" />
                 {s.layer}
               </li>
             ))}
           </ul>
         </div>
 
-        <figure ref={ref} className="panel spot reveal w-full overflow-hidden" aria-label="A WeatherOS request traced from React to MySQL">
-          <div className="flex items-center justify-between border-b border-line px-5 py-3">
+        <figure ref={ref} className="panel bowl-r spot reveal w-full overflow-hidden" aria-label="A WeatherOS request traced from React to MySQL">
+          <div className="flex items-center justify-between border-b border-line px-6 py-5 md:px-8">
             <span className="flex items-center gap-2 font-mono text-xs text-muted">
-              <span className="h-2.5 w-2.5 rounded-full bg-raised" />
-              <span className="h-2.5 w-2.5 rounded-full bg-raised" />
-              <span className="h-2.5 w-2.5 rounded-full bg-raised" />
-              <span className="ml-2">weatheros / request.log</span>
+              <span aria-hidden className="slash" /> weatheros / request.log
             </span>
             <span className="meta">{Math.min(step, steps.length)} / 4 layers</span>
           </div>
 
-          <ol className="relative px-5 py-4">
-            <span aria-hidden className="absolute bottom-8 left-[29px] top-8 w-px bg-line" />
+          <ol className="relative px-6 py-5 md:px-8">
+            <span aria-hidden className="absolute bottom-9 left-[31px] top-9 w-1.5 bg-line md:left-[39px]" />
             <span
               aria-hidden
-              className="absolute left-[29px] top-8 w-px bg-accent transition-[height] duration-500 ease-out"
-              style={{ height: `calc((100% - 64px) * ${Math.min(Math.max(step - 1, 0), steps.length - 1) / (steps.length - 1)})` }}
+              className="absolute left-[31px] top-9 w-1.5 bg-accent transition-[height] md:left-[39px] duration-500 ease-out"
+              style={{ height: `calc((100% - 72px) * ${Math.min(Math.max(step - 1, 0), steps.length - 1) / (steps.length - 1)})` }}
             />
             {steps.map((s, i) => {
               const on = step > i
@@ -88,8 +87,8 @@ export default function RequestTrace() {
                 <li key={s.layer} className={`relative grid grid-cols-[20px_64px_minmax(0,1fr)] items-start gap-x-3 py-2.5 transition-opacity duration-300 ${on ? 'opacity-100' : 'opacity-35'}`}>
                   <span
                     aria-hidden
-                    className="mt-1.5 h-2.5 w-2.5 justify-self-center rounded-full border-2 transition-[background-color,box-shadow] duration-300"
-                    style={{ borderColor: s.color, background: on ? s.color : '#242750', boxShadow: on ? `0 0 12px ${s.color}` : 'none' }}
+                    className="relative mt-1 h-4 w-4 justify-self-center rounded-full border-4 transition-colors duration-300"
+                    style={{ borderColor: on ? s.color : '#6a6a86', background: '#242750' }}
                   />
                   <span className="pt-0.5 font-mono text-xs" style={{ color: on ? s.color : '#aeacb8' }}>
                     {s.layer}
@@ -103,7 +102,7 @@ export default function RequestTrace() {
             })}
           </ol>
 
-          <pre className="min-h-[196px] overflow-x-auto border-t border-line bg-black/30 px-5 py-4 font-mono text-[13px] leading-6" aria-label="The JSON the API returns">
+          <pre className="min-h-[196px] overflow-x-auto border-t border-line bg-black/30 px-6 py-6 md:px-8 font-mono text-[13px] leading-6" aria-label="The JSON the API returns">
             <code>
               {json.slice(0, lines).map(([k, v, end], i) => (
                 <span key={i} className="block">

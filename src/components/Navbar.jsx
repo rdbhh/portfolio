@@ -68,17 +68,12 @@ export default function Navbar({ onHome }) {
             <a
               key={l.href}
               href={l.href}
-              className={`relative rounded-lg px-3 py-2 text-sm transition-colors duration-200 hover:text-ink ${
+              aria-current={active === l.href ? 'true' : undefined}
+              className={`nav-link relative rounded-lg px-3 py-2 text-sm lg:px-4 transition-colors duration-200 hover:text-ink ${
                 active === l.href ? 'text-ink' : 'text-ink2'
               }`}
             >
               {l.label}
-              <span
-                aria-hidden
-                className={`absolute inset-x-3 -bottom-px h-px bg-accent transition-transform duration-300 ease-out ${
-                  active === l.href ? 'scale-x-100' : 'scale-x-0'
-                }`}
-              />
             </a>
           ))}
           <CvMenu label="CV" className="btn-ghost btn-sm ml-3" align="right" />

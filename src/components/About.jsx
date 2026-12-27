@@ -1,11 +1,14 @@
 import { about, stats, journey } from '../data/profile'
 import { useCountUp, useInView } from '../hooks'
+import Lettering from './Lettering'
 
 function Stat({ value, label, hint, start, delay }) {
   const n = useCountUp(Number(value), start, 1200 + delay)
   return (
     <div>
-      <p className="text-[40px] font-semibold tabular-nums leading-none tracking-[-0.03em]">{n}</p>
+      <p className="text-accent">
+        <Lettering text={String(n)} className="[--cap:52px]" />
+      </p>
       <p className="mt-3 text-sm font-medium">{label}</p>
       <p className="mt-1 text-sm text-muted">{hint}</p>
     </div>
@@ -19,7 +22,7 @@ export default function About() {
   return (
     <section id="about" className="section">
       <h2 className="section-title reveal">
-        <span>About me</span>
+        <Lettering code text="About" />
       </h2>
       <p className="statement text-pretty mt-6 max-w-[30ch] text-[clamp(26px,3.3vw,48px)] font-medium leading-[1.2] tracking-[-0.025em] md:mt-8">
         {statement.split(' ').map((word, i, all) => (
@@ -44,15 +47,14 @@ export default function About() {
 
         <div className="reveal" style={{ '--d': '120ms' }}>
           <h3 className="text-2xl font-semibold tracking-[-0.02em]">My path so far</h3>
-          <ol className="path relative mt-7 space-y-9 border-l border-line pl-7">
-            <li aria-hidden className="path-line absolute -left-px bottom-0 top-1.5 !mt-0 w-px bg-accent" />
+          <ol className="path relative mt-8 space-y-9 pl-11">
+            <li aria-hidden className="path-line absolute bottom-0 left-0 top-0 !mt-0 w-1.5 bg-accent" />
             {journey.map((j, i) => (
               <li key={j.title} className="relative">
+                {/* A bowl on the stem, like the B of the logo. The current step is filled. */}
                 <span
                   aria-hidden
-                  className={`absolute -left-[33px] top-1.5 h-2.5 w-2.5 rounded-full ${
-                    i === 0 ? 'bg-accent shadow-[0_0_0_4px_rgb(213_176_176/0.2)]' : 'border border-muted bg-page'
-                  }`}
+                  className={`absolute -left-11 top-0 h-7 w-6 rounded-r-full border-[6px] border-accent ${i === 0 ? 'bg-accent' : ''}`}
                 />
                 <p className="text-sm text-accent">{j.when}</p>
                 <p className="mt-1 text-lg font-medium">{j.title}</p>
