@@ -18,7 +18,7 @@ export const profile = {
   links: {
     email: 'reda.bouich.01@gmail.com',
     whatsapp: 'https://wa.me/212708053614',
-    instagram: 'https://www.instagram.com/rdbh._/',
+    instagram: 'https://www.instagram.com/rdbh.builds',
     // Add yours and the buttons appear automatically:
     github: 'https://github.com/rdbhh',
     linkedin: 'https://www.linkedin.com/in/rbouich/',

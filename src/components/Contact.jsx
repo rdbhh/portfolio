@@ -9,7 +9,7 @@ const channels = [
   { key: 'linkedin', icon: FaLinkedin, label: 'LinkedIn', value: 'rbouich', href: profile.links.linkedin },
   { key: 'github', icon: FaGithub, label: 'GitHub', value: 'rdbhh', href: profile.links.github },
   { key: 'whatsapp', icon: FaWhatsapp, label: 'WhatsApp', value: 'Send a message', href: profile.links.whatsapp },
-  { key: 'instagram', icon: FaInstagram, label: 'Instagram', value: '@rdbh._', href: profile.links.instagram },
+  { key: 'instagram', icon: FaInstagram, label: 'Instagram', value: '@rdbh.builds', href: profile.links.instagram },
 ].filter((c) => c.href)
 
 const field =
