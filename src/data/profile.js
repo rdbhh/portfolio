@@ -31,12 +31,6 @@ export const about = [
   "I'm curious, I like clear code, and I enjoy a good joke while solving a hard problem. I'm looking for a junior developer job where I can learn from a team and ship real features.",
 ]
 
-export const stats = [
-  { value: '3', label: 'Layers connected', hint: 'React, Laravel, MySQL' },
-  { value: '32', label: 'Cars in CarFinder', hint: '8 brands' },
-  { value: '1', label: 'Full admin panel', hint: 'CRUD and uploads' },
-]
-
 // "My path so far" in the About section, newest first. Edit freely.
 export const journey = [
   { when: 'Now', title: 'Looking for a junior developer job', where: 'React, Laravel and MySQL' },
@@ -58,6 +52,10 @@ export const projects = [
     ],
     tags: ['React', 'Vite', 'Laravel', 'MySQL', 'REST API'],
     layers: ['React', 'Laravel API', 'MySQL'],
+    stats: [
+      { value: 32, label: 'Cars' },
+      { value: 8, label: 'Brands' },
+    ],
     images: [
       '/projects/carfinder-home.png',
       '/projects/carfinder-detail.png',

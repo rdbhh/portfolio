@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import { FaGithub } from 'react-icons/fa'
 import { HiArrowTopRightOnSquare, HiArrowUp } from 'react-icons/hi2'
 import { projects, nextProject } from '../data/profile'
+import { useCountUp, useInView } from '../hooks'
 import Lettering from './Lettering'
 
 // Shared between a card and the big spot, so the browser can morph one into the other.
@@ -23,6 +24,29 @@ function LayerTrail({ layers }) {
         </span>
       ))}
     </p>
+  )
+}
+
+function Stat({ value, label, start }) {
+  const n = useCountUp(value, start)
+  return (
+    <div>
+      <p className="text-[40px] font-semibold tabular-nums leading-none tracking-[-0.03em]">
+        <Lettering text={String(n)} />
+      </p>
+      <p className="mt-2 text-sm text-muted">{label}</p>
+    </div>
+  )
+}
+
+function Stats({ stats }) {
+  const [ref, inView] = useInView(0.4)
+  return (
+    <div ref={ref} className="mt-6 flex gap-12 border-t border-line pt-6">
+      {stats.map((s) => (
+        <Stat key={s.label} {...s} start={inView} />
+      ))}
+    </div>
   )
 }
 
@@ -137,6 +161,7 @@ export default function Projects() {
               </li>
             ))}
           </ul>
+          {featured.stats && <Stats stats={featured.stats} />}
           <div className="mt-6">
             <LayerTrail layers={featured.layers} />
           </div>

@@ -1,24 +1,9 @@
-import { about, stats, journey } from '../data/profile'
-import { useCountUp, useInView } from '../hooks'
+import { about, journey } from '../data/profile'
 import Lettering from './Lettering'
-
-function Stat({ value, label, hint, start, delay }) {
-  const n = useCountUp(Number(value), start, 1200 + delay)
-  return (
-    <div>
-      <p className="text-[40px] font-semibold tabular-nums leading-none tracking-[-0.03em]">
-        <Lettering text={String(n)} />
-      </p>
-      <p className="mt-3 text-sm font-medium">{label}</p>
-      <p className="mt-1 text-sm text-muted">{hint}</p>
-    </div>
-  )
-}
 
 const [statement, ...story] = about
 
 export default function About() {
-  const [ref, inView] = useInView(0.4)
   return (
     <section id="about" className="section">
       <h2 className="section-title reveal">
@@ -38,14 +23,10 @@ export default function About() {
               <p key={p}>{p}</p>
             ))}
           </div>
-          <div ref={ref} className="mt-10 grid max-w-2xl gap-6 border-t border-line pt-8 sm:grid-cols-3">
-            {stats.map((s, i) => (
-              <Stat key={s.label} {...s} start={inView} delay={i * 150} />
-            ))}
-          </div>
         </div>
 
-        <div className="reveal" style={{ '--d': '120ms' }}>
+        {/* Pulled up next to the end of the statement, whose last line is short. */}
+        <div className="reveal lg:-mt-24" style={{ '--d': '120ms' }}>
           <h3 className="text-2xl font-semibold tracking-[-0.02em]">
             <Lettering text="My path so far" />
           </h3>
