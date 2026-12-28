@@ -69,7 +69,7 @@ body {
     @apply relative mx-auto w-full max-w-[1760px] px-6 py-20 md:px-8 md:py-32 lg:px-[4vw];
   }
   .section-title {
-    @apply overflow-hidden text-balance pb-[0.14em] text-[clamp(42px,6.4vw,92px)] font-semibold leading-[0.98] tracking-[-0.04em] text-ink;
+    @apply overflow-hidden text-balance pb-[0.14em] text-[clamp(36px,5.1vw,74px)] font-semibold leading-[0.98] tracking-[-0.04em] text-ink;
   }
   .section-lead {
     @apply mt-4 max-w-xl text-[17px] text-ink2;
