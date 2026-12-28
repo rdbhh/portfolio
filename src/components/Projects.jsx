@@ -16,8 +16,8 @@ function LayerTrail({ layers }) {
       {layers.map((l, i) => (
         <span key={l} className="flex items-center gap-2">
           {i > 0 && <span aria-hidden className="trail-line" style={{ '--d': `${i * 0.35}s` }} />}
-          <span className="flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1">
-            <span aria-hidden className="slash" />
+          <span className="flex items-center gap-1.5 rounded-md border border-line bg-white/[0.03] px-2 py-1">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
             {l}
           </span>
         </span>
@@ -28,7 +28,7 @@ function LayerTrail({ layers }) {
 
 function Shot({ src, alt, style, className = '' }) {
   return (
-    <div className={`group/shot overflow-hidden rounded-2xl border border-line bg-raised ${className}`} style={style}>
+    <div className={`group/shot overflow-hidden rounded-xl border border-line bg-raised ${className}`} style={style}>
       <img
         src={src}
         alt={alt}
@@ -113,29 +113,26 @@ export default function Projects() {
   return (
     <section id="projects" className="section">
       <h2 className="section-title reveal">
-        <Lettering text="Projects" />
+        <Lettering text="Projects I built end to end" />
       </h2>
-      <p className="section-sub reveal">Built end to end</p>
       <p className="section-lead reveal">Full apps, from the React interface to the API and the database behind it. Click a project below to see its details.</p>
 
       <article
         ref={spotRef}
         key={featured.title}
-        className="mt-12 grid scroll-mt-24 gap-2 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
+        className="panel spot mt-12 grid scroll-mt-24 gap-8 p-5 md:p-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10"
         aria-live="polite"
       >
-        <div className="panel bowl-l spot p-5 md:p-10">
-          <Gallery key={featured.title} images={featured.images} title={featured.title} />
-        </div>
-        <div className="panel bowl-r on-rose spot flex flex-col justify-center p-6 md:p-10">
-          <h3>
-            <Lettering text={featured.title} className="[--cap:min(9vw,44px)]" />
+        <Gallery key={featured.title} images={featured.images} title={featured.title} />
+        <div className="flex flex-col">
+          <h3 className="text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
+            <Lettering text={featured.title} />
           </h3>
-          <p className="mt-6 text-ink2">{featured.summary}</p>
+          <p className="mt-3 text-ink2">{featured.summary}</p>
           <ul className="mt-5 space-y-3 text-sm text-ink2">
             {featured.highlights.map((h) => (
               <li key={h} className="grid grid-cols-[16px_minmax(0,1fr)] gap-2">
-                <span aria-hidden className="slash mt-[6px]" />
+                <span aria-hidden className="mt-[7px] h-1.5 w-1.5 rounded-full bg-accent" />
                 {h}
               </li>
             ))}
@@ -147,18 +144,18 @@ export default function Projects() {
         </div>
       </article>
 
-      <div className="bowl-row mt-2 grid gap-2 lg:grid-cols-3">
+      <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {others.map((p, i) => (
           <article
             key={p.title}
             onClick={() => feature(i)}
-            className="panel spot flex cursor-pointer flex-col p-6 transition-colors duration-200 hover:border-accent/40 md:p-8"
+            className="panel spot flex cursor-pointer flex-col p-5 transition-colors duration-200 hover:border-accent/40 md:p-6"
           >
             {p.images.length > 0 && <Shot src={p.images[0]} alt={`${p.title} screenshot`} className="mb-6" style={shotName(p.title)} />}
-            <h3>
-              <Lettering text={p.title} className="[--cap:24px]" />
+            <h3 className="text-xl font-semibold">
+              <Lettering text={p.title} />
             </h3>
-            <p className="mt-4 text-ink2">{p.summary}</p>
+            <p className="mt-2 text-ink2">{p.summary}</p>
             <div className="mt-5">
               <LayerTrail layers={p.layers} />
             </div>

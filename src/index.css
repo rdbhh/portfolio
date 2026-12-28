@@ -38,7 +38,6 @@
 .on-rose {
   --card: 213 176 176;
   --raised: 228 205 202;
-  --muted: 66 66 102;
   background: rgb(var(--card));
 }
 
@@ -70,26 +69,22 @@ body {
     @apply relative mx-auto w-full max-w-[1760px] px-6 py-20 md:px-8 md:py-32 lg:px-[4vw];
   }
   .section-title {
-    --cap: min(11.2vw, clamp(56px, 6.2vw, 92px));
-    @apply text-ink;
-  }
-  .section-sub {
-    @apply mt-6 text-balance text-[clamp(24px,2.6vw,36px)] font-semibold leading-[1.15] tracking-[-0.025em] text-ink;
+    @apply overflow-hidden text-balance pb-[0.14em] text-[clamp(42px,6.4vw,92px)] font-semibold leading-[0.98] tracking-[-0.04em] text-ink;
   }
   .section-lead {
     @apply mt-4 max-w-xl text-[17px] text-ink2;
   }
   .btn-primary {
-    @apply relative inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 text-[15px] font-semibold text-page shadow-glow transition-[background-color,transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:bg-ink active:translate-y-0 active:scale-[0.98];
+    @apply relative inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent px-6 text-[15px] font-semibold text-page shadow-glow transition-[background-color,transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:bg-ink active:translate-y-0 active:scale-[0.98];
   }
   .btn-ghost {
-    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line bg-white/[0.03] px-6 text-[15px] font-medium text-ink backdrop-blur transition-[background-color,border-color,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-[rgb(244_240_235/0.35)] hover:bg-white/[0.06] active:translate-y-0 active:scale-[0.98];
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-line bg-white/[0.03] px-6 text-[15px] font-medium text-ink backdrop-blur transition-[background-color,border-color,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-[rgb(244_240_235/0.35)] hover:bg-white/[0.06] active:translate-y-0 active:scale-[0.98];
   }
   .btn-sm {
-    @apply h-11 px-5 text-sm md:h-9;
+    @apply h-11 rounded-lg px-4 text-sm md:h-9;
   }
   .panel {
-    @apply border border-line bg-card/80 shadow-soft backdrop-blur;
+    @apply rounded-2xl border border-line bg-card/80 shadow-soft backdrop-blur;
   }
   .tag {
     @apply rounded-md border border-line bg-white/[0.03] px-2 py-1 font-mono text-xs text-ink2;
@@ -99,57 +94,16 @@ body {
   }
 }
 
-/* ---------- The logo's shapes ---------- */
-/* Two halves back to back with a thin gap, straight in the middle and round outside, like the R and the B.
-   Stacked on small screens, the top one is round above and the bottom one below. */
-:root {
-  --bowl: 36px;
-}
-.bowl-l,
-.bowl-row > :first-child {
-  border-radius: var(--bowl) var(--bowl) 0 0;
-}
-.bowl-r,
-.bowl-row > :last-child {
-  border-radius: 0 0 var(--bowl) var(--bowl);
-}
-.bowl-row > * {
-  border-radius: 0;
-}
-.bowl-grid > :nth-child(1) { border-top-left-radius: var(--bowl); }
-.bowl-grid > :nth-child(2) { border-top-right-radius: var(--bowl); }
-.bowl-grid > :nth-child(3) { border-bottom-left-radius: var(--bowl); }
-.bowl-grid > :nth-child(4) { border-bottom-right-radius: var(--bowl); }
-@media (min-width: 1024px) {
-  :root { --bowl: 64px; }
-  .bowl-l,
-  .bowl-row > :first-child { border-radius: var(--bowl) 0 0 var(--bowl); }
-  .bowl-r,
-  .bowl-row > :last-child { border-radius: 0 var(--bowl) var(--bowl) 0; }
-}
-/* The logo's slash, as a bullet. */
-.slash {
-  display: inline-block;
-  flex: none;
-  width: 8px;
-  height: 11px;
-  background: currentColor;
-  clip-path: polygon(58% 0, 100% 0, 42% 100%, 0 100%);
-}
-
-/* ---------- Lettering: text drawn like the logo. --cap is the height of a capital. ---------- */
+/* ---------- Lettering: text drawn like the logo, sized and wrapped like normal text ---------- */
 .lettering {
-  display: block;
+  word-spacing: 0.17em;
 }
 .lettering svg {
-  display: block;
-  width: calc(var(--cap) * var(--w));
-  height: calc(var(--cap) * var(--deep));
-  max-width: 100%;
-}
-.lettering g g {
-  transform-box: fill-box;
-  transform-origin: center;
+  display: inline-block;
+  width: calc(var(--w) * 0.7em / 240); /* a capital is 0.7em tall, as in IBM Plex Sans */
+  height: calc(310 * 0.7em / 240);
+  margin-block: -0.12em; /* keeps the line height of normal text */
+  vertical-align: calc(-70 * 0.7em / 240 + 0.12em);
 }
 
 /* ---------- Spotlight: a soft glow follows the pointer over .spot cards ---------- */
@@ -392,20 +346,22 @@ body {
   }
 }
 
-/* ---------- One entrance per section, in the manner of the hero name ---------- */
+/* ---------- One entrance per section, each from behind an edge like the hero name ---------- */
 .js :is(.section-title, .skill-row, .rows).reveal {
   opacity: 1;
   transform: none;
 }
-/* The letters drop in one by one, and the first one flips the right way round, like the R of the name. */
-.js :is(.section-title, .skill-row) .lettering g g {
-  transform: translateY(-320px);
-  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 45ms);
+.section-title > span,
+.skill-row h3 > span {
+  display: block;
 }
-.js .section-title .lettering g:first-child > g {
-  transform: translateY(-320px) scaleX(-1);
+.js .section-title > span,
+.js .skill-row h3 > span {
+  transform: translateY(115%);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.js .in:is(.section-title, .skill-row) .lettering g g {
+.js .in.section-title > span,
+.js .in.skill-row h3 > span {
   transform: none;
 }
 
@@ -494,7 +450,7 @@ header {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js :is(.lettering g g, .skill-row::before, .rows > li) {
+  .js :is(.section-title > span, .skill-row h3 > span, .skill-row::before, .rows > li) {
     transform: none !important;
     transition: opacity 0.3s ease;
   }

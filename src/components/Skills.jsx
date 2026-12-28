@@ -21,10 +21,10 @@ export default function Skills() {
         {skillGroups.map((g) => (
           <div key={g.title} className="skill-row reveal grid gap-5 py-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 md:py-10">
             <div>
-              <h3>
-                <Lettering text={g.title} className="[--cap:clamp(28px,2.9vw,42px)]" />
+              <h3 className="overflow-hidden pb-1 text-3xl font-semibold tracking-[-0.03em] md:text-5xl">
+                <Lettering text={g.title} />
               </h3>
-              <p className="mt-3 text-muted">{notes[g.title]}</p>
+              <p className="mt-1 text-muted">{notes[g.title]}</p>
             </div>
             <ul className="flex flex-wrap content-center gap-x-8 gap-y-4">
               {g.items.map((name, i) => {

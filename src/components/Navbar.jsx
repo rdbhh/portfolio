@@ -68,7 +68,6 @@ export default function Navbar({ onHome }) {
             <a
               key={l.href}
               href={l.href}
-              aria-current={active === l.href ? 'true' : undefined}
               className={`relative rounded-lg px-3 py-2 text-sm transition-colors duration-200 hover:text-ink ${
                 active === l.href ? 'text-ink' : 'text-ink2'
               }`}
