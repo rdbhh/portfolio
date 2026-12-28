@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useInView } from '../hooks'
+import Lettering from './Lettering'
 
 // One real request from WeatherOS, followed through every layer Reda builds.
 // When it scrolls into view the layers light up one by one, then the JSON answer appears.
@@ -42,7 +43,7 @@ export default function RequestTrace() {
   return (
     <section id="how" className="section on-slate">
       <h2 className="section-title reveal">
-        <span>One request, every layer</span>
+        <Lettering text="One request, every layer" />
       </h2>
       <div className="mt-6 grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div>

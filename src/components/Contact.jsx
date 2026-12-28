@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { FaWhatsapp, FaInstagram, FaGithub, FaLinkedin } from 'react-icons/fa'
 import { HiOutlineEnvelope, HiCheck } from 'react-icons/hi2'
 import { profile } from '../data/profile'
+import Lettering from './Lettering'
 
 const channels = [
   { key: 'email', icon: HiOutlineEnvelope, label: 'Email', value: profile.links.email, href: `mailto:${profile.links.email}` },
@@ -61,7 +62,7 @@ export default function Contact() {
   return (
     <section id="contact" className="section">
       <h2 className="section-title reveal">
-        <span>Let&apos;s work together</span>
+        <Lettering text="Let's work together" />
       </h2>
       <p className="section-lead reveal">
         I&apos;m open to junior developer roles and happy to talk about a project. Send a message and I&apos;ll reply by email.

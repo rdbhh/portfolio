@@ -21,7 +21,7 @@
 
 ## What's on the page
 
-- **Hero** with my name in giant letters tucked behind a portrait cutout, built from stacked CSS layers
+- **Hero** where my name drops in written as code, then turns into my RB logo behind a portrait cutout. The logo shrinks into the top bar on scroll
 - **Projects**: CarFinder and WeatherOS (React, Laravel, MySQL) and Dossier (React, Express, MongoDB), with screenshots and links to the code
 - **How I build**: a real WeatherOS request traced step by step from React, over HTTP and Laravel, down to MySQL, with the JSON answer typing out
 - **Skills** grouped by layer, plus a scrolling strip of every tool in its brand colour
@@ -83,6 +83,8 @@ src/
   components/   Navbar, Hero, TechMarquee, Projects, RequestTrace, Skills, About, Contact, CvMenu
   data/         profile.js (all the content) and techIcons.js (icons and brand colours)
   hooks.js      scroll reveal, pointer spotlight, typing effect, count up, scroll progress
+  logo.js       the RB logo, drawn once for the top bar and the hero
+  nameIntro.js  the opening: name to logo
   index.css     colours, fonts and every animation
 public/
   projects/     project screenshots

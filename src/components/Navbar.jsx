@@ -3,6 +3,7 @@ import { HiBars3, HiXMark } from 'react-icons/hi2'
 import { profile } from '../data/profile'
 import { useScrollProgress } from '../hooks'
 import CvMenu from './CvMenu'
+import Logo from './Logo'
 
 const links = [
   { href: '#projects', label: 'Projects' },
@@ -19,7 +20,8 @@ export default function Navbar({ onHome }) {
   const progress = useScrollProgress()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
+    // The bar stays see-through while the hero logo shrinks into it (same distance as useNameIntro).
+    const onScroll = () => setScrolled(window.scrollY > document.getElementById('top').offsetHeight * 0.32)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -48,17 +50,17 @@ export default function Navbar({ onHome }) {
       <div className="flex h-16 items-center justify-between px-6 md:px-8 lg:px-[4vw]">
         <a
           href="#top"
-          className="group flex h-11 items-center gap-2.5 text-[17px] font-semibold"
+          className="flex h-11 items-center gap-2.5 text-[17px] font-semibold"
           onClick={() => {
             setOpen(false)
             onHome()
           }}
         >
-          <span className="grid h-8 w-8 place-items-center rounded-lg border border-accent/40 bg-accent/10 font-mono text-sm text-accent transition-colors group-hover:bg-accent group-hover:text-page">
-            RB
+          {/* On the hero the logo is the giant one. It shrinks into this box on scroll (useNameIntro in hooks.js). */}
+          <span className="bar-box grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-accent/40 bg-accent/10">
+            <Logo className="bar-logo h-5" />
           </span>
-          {/* The hero already shows the name in giant letters, so it only appears here after scrolling. */}
-          <span className={`transition-opacity duration-300 ${scrolled || open ? 'opacity-100' : 'opacity-0'}`}>{profile.name}</span>
+          <span className={`bar-name ${open ? 'is-shown' : ''}`}>{profile.name}</span>
         </a>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">

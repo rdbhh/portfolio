@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import { FaGithub } from 'react-icons/fa'
 import { HiArrowTopRightOnSquare, HiArrowUp } from 'react-icons/hi2'
 import { projects, nextProject } from '../data/profile'
+import Lettering from './Lettering'
 
 // Shared between a card and the big spot, so the browser can morph one into the other.
 const shotName = (title) => ({ viewTransitionName: `shot-${title.replace(/\W/g, '')}` })
@@ -112,7 +113,7 @@ export default function Projects() {
   return (
     <section id="projects" className="section">
       <h2 className="section-title reveal">
-        <span>Projects I built end to end</span>
+        <Lettering text="Projects I built end to end" />
       </h2>
       <p className="section-lead reveal">Full apps, from the React interface to the API and the database behind it. Click a project below to see its details.</p>
 
@@ -124,7 +125,9 @@ export default function Projects() {
       >
         <Gallery key={featured.title} images={featured.images} title={featured.title} />
         <div className="flex flex-col">
-          <h3 className="text-4xl font-semibold tracking-[-0.03em] md:text-5xl">{featured.title}</h3>
+          <h3 className="text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
+            <Lettering text={featured.title} />
+          </h3>
           <p className="mt-3 text-ink2">{featured.summary}</p>
           <ul className="mt-5 space-y-3 text-sm text-ink2">
             {featured.highlights.map((h) => (
@@ -149,7 +152,9 @@ export default function Projects() {
             className="panel spot flex cursor-pointer flex-col p-5 transition-colors duration-200 hover:border-accent/40 md:p-6"
           >
             {p.images.length > 0 && <Shot src={p.images[0]} alt={`${p.title} screenshot`} className="mb-6" style={shotName(p.title)} />}
-            <h3 className="text-xl font-semibold">{p.title}</h3>
+            <h3 className="text-xl font-semibold">
+              <Lettering text={p.title} />
+            </h3>
             <p className="mt-2 text-ink2">{p.summary}</p>
             <div className="mt-5">
               <LayerTrail layers={p.layers} />

@@ -3,7 +3,7 @@ import { HiArrowDown } from 'react-icons/hi2'
 import { FaGithub, FaLinkedin, FaInstagram, FaWhatsapp } from 'react-icons/fa'
 import CvMenu from './CvMenu'
 import { profile } from '../data/profile'
-import { useHeroReplay } from '../hooks'
+import { useHeroReplay, useNameIntro } from '../hooks'
 import cutout from '../portrait-cutout.webp'
 
 const socials = [
@@ -13,13 +13,14 @@ const socials = [
   { href: profile.links.instagram, icon: FaInstagram, label: 'Instagram' },
 ].filter((s) => s.href)
 
-// Layers, back to front: wall, giant name, portrait cutout, shade, copy.
-// The sizes that keep the name tucked behind the hair live in index.css (.hero).
+// Layers, back to front: wall, giant name (which turns into the logo), portrait cutout, shade, copy.
+// The portrait's place under the name lives in index.css (.hero), the name's in useNameIntro (hooks.js).
 export default function Hero({ run }) {
   const [ready, setReady] = useState(false)
   const portrait = useRef(null)
   const hero = useRef(null)
-  useHeroReplay(hero, run)
+  const name = useRef(null)
+  useHeroReplay(hero, run, useNameIntro(hero, name, profile.name, ready))
 
   // A cached portrait can finish loading before React attaches onLoad.
   useEffect(() => {
@@ -28,11 +29,7 @@ export default function Hero({ run }) {
 
   return (
     <section ref={hero} id="top" className={`hero ${ready ? 'is-ready' : ''}`}>
-      <p className="hero-name" aria-hidden="true">
-        {profile.name.split(' ').map((word) => (
-          <span key={word}>{word}</span>
-        ))}
-      </p>
+      <svg ref={name} className="hero-name" aria-hidden="true" />
       <img
         ref={portrait}
         src={cutout}

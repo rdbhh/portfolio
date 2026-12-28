@@ -1,11 +1,14 @@
 import { about, stats, journey } from '../data/profile'
 import { useCountUp, useInView } from '../hooks'
+import Lettering from './Lettering'
 
 function Stat({ value, label, hint, start, delay }) {
   const n = useCountUp(Number(value), start, 1200 + delay)
   return (
     <div>
-      <p className="text-[40px] font-semibold tabular-nums leading-none tracking-[-0.03em]">{n}</p>
+      <p className="text-[40px] font-semibold tabular-nums leading-none tracking-[-0.03em]">
+        <Lettering text={String(n)} />
+      </p>
       <p className="mt-3 text-sm font-medium">{label}</p>
       <p className="mt-1 text-sm text-muted">{hint}</p>
     </div>
@@ -19,7 +22,7 @@ export default function About() {
   return (
     <section id="about" className="section">
       <h2 className="section-title reveal">
-        <span>About me</span>
+        <Lettering text="About me" />
       </h2>
       <p className="statement text-pretty mt-6 max-w-[30ch] text-[clamp(26px,3.3vw,48px)] font-medium leading-[1.2] tracking-[-0.025em] md:mt-8">
         {statement.split(' ').map((word, i, all) => (
@@ -43,7 +46,9 @@ export default function About() {
         </div>
 
         <div className="reveal" style={{ '--d': '120ms' }}>
-          <h3 className="text-2xl font-semibold tracking-[-0.02em]">My path so far</h3>
+          <h3 className="text-2xl font-semibold tracking-[-0.02em]">
+            <Lettering text="My path so far" />
+          </h3>
           <ol className="path relative mt-7 space-y-9 border-l border-line pl-7">
             <li aria-hidden className="path-line absolute -left-px bottom-0 top-1.5 !mt-0 w-px bg-accent" />
             {journey.map((j, i) => (

@@ -1,5 +1,6 @@
 import { skillGroups } from '../data/profile'
 import { techIcons } from '../data/techIcons'
+import Lettering from './Lettering'
 
 const notes = {
   Frontend: 'What people see and click',
@@ -12,7 +13,7 @@ export default function Skills() {
   return (
     <section id="skills" className="section">
       <h2 className="section-title reveal">
-        <span>Skills</span>
+        <Lettering text="Skills" />
       </h2>
       <p className="section-lead reveal">Grouped by the layer they belong to.</p>
 
@@ -21,7 +22,7 @@ export default function Skills() {
           <div key={g.title} className="skill-row reveal grid gap-5 py-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 md:py-10">
             <div>
               <h3 className="overflow-hidden pb-1 text-3xl font-semibold tracking-[-0.03em] md:text-5xl">
-                <span>{g.title}</span>
+                <Lettering text={g.title} />
               </h3>
               <p className="mt-1 text-muted">{notes[g.title]}</p>
             </div>
