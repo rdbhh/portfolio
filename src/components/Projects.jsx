@@ -72,7 +72,10 @@ function Gallery({ images, title }) {
         <Shot key={images[active]} src={images[active]} alt={`${title} screenshot ${active + 1}`} className="shadow-float" style={shotName(title)} />
       </div>
       {images.length > 1 && (
-        <div className="mt-3 grid grid-cols-4 gap-2">
+        <div
+          className="mt-3 grid gap-2"
+          style={{ gridTemplateColumns: `repeat(${Math.max(4, images.length)}, minmax(0, 1fr))` }}
+        >
           {images.map((src, i) => (
             <button
               key={src}

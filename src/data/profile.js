@@ -58,6 +58,7 @@ export const projects = [
     ],
     images: [
       '/projects/carfinder-home.png',
+      '/projects/carfinder-compare.png',
       '/projects/carfinder-detail.png',
       '/projects/carfinder-browse.png',
       '/projects/carfinder-admin.png',
