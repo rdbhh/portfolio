@@ -16,7 +16,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/hero.png" alt="The portfolio hero: a giant RB logo next to a portrait of Reda Bouich" width="100%" />
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/hero.png" />
+    <img src="docs/screenshots/hero.webp" alt="The portfolio hero: the name Reda Bouich drops in as a code tag, then turns into a giant RB logo next to a portrait" width="100%" />
+  </picture>
 </p>
 
 ## What's on the page
