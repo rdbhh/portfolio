@@ -16,16 +16,16 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/hero.png" alt="The portfolio hero: the name Reda Bouich in giant letters, partly hidden behind a portrait" width="100%" />
+  <img src="docs/screenshots/hero.png" alt="The portfolio hero: a giant RB logo next to a portrait of Reda Bouich" width="100%" />
 </p>
 
 ## What's on the page
 
 - **Hero** where my name drops in written as code, then turns into my RB logo behind a portrait cutout. The logo shrinks into the top bar on scroll
-- **Projects**: CarFinder and WeatherOS (React, Laravel, MySQL) and Dossier (React, Express, MongoDB), with screenshots and links to the code
+- **Projects**: CarFinder and WeatherOS (React, Laravel, MySQL) and Dossier (React, Express, MongoDB), with screenshots, links to the code and CarFinder numbers that count up
 - **How I build**: a real WeatherOS request traced step by step from React, over HTTP and Laravel, down to MySQL, with the JSON answer typing out
 - **Skills** grouped by layer, plus a scrolling strip of every tool in its brand colour
-- **About** with numbers that count up and a timeline of my path so far
+- **About** with a timeline of my path so far
 - **Contact form** that sends messages through Formspree, and a CV download in English or French
 
 ## Screenshots
@@ -36,7 +36,7 @@
 
 | Skills | About |
 | --- | --- |
-| ![Skills grouped by layer](docs/screenshots/skills.png) | ![About me with stats and a timeline](docs/screenshots/about.png) |
+| ![Skills grouped by layer](docs/screenshots/skills.png) | ![About me with a timeline](docs/screenshots/about.png) |
 
 | Contact | On a phone |
 | --- | --- |
