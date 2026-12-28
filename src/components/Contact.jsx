@@ -62,7 +62,7 @@ export default function Contact() {
   return (
     <section id="contact" className="section">
       <h2 className="section-title reveal">
-        <Lettering code text="Contact" />
+        <Lettering text="Contact" />
       </h2>
       <p className="section-sub reveal">Let&apos;s work together</p>
       <p className="section-lead reveal">

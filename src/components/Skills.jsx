@@ -13,7 +13,7 @@ export default function Skills() {
   return (
     <section id="skills" className="section">
       <h2 className="section-title reveal">
-        <Lettering code text="Skills" />
+        <Lettering text="Skills" />
       </h2>
       <p className="section-lead reveal">Grouped by the layer they belong to.</p>
 

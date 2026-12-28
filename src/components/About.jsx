@@ -22,7 +22,7 @@ export default function About() {
   return (
     <section id="about" className="section">
       <h2 className="section-title reveal">
-        <Lettering code text="About" />
+        <Lettering text="About" />
       </h2>
       <p className="statement text-pretty mt-6 max-w-[30ch] text-[clamp(26px,3.3vw,48px)] font-medium leading-[1.2] tracking-[-0.025em] md:mt-8">
         {statement.split(' ').map((word, i, all) => (

@@ -136,36 +136,6 @@ body {
   background: currentColor;
   clip-path: polygon(58% 0, 100% 0, 42% 100%, 0 100%);
 }
-/* The current menu link is written as a tag. */
-.nav-link::before,
-.nav-link::after {
-  position: absolute;
-  top: 50%;
-  font: 500 13px/1 'JetBrains Mono', monospace;
-  color: rgb(var(--accent));
-  opacity: 0;
-  transition: opacity 0.2s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.nav-link::before {
-  content: '<';
-  right: calc(100% - 11px);
-  transform: translate(6px, -50%);
-}
-.nav-link::after {
-  content: '/>';
-  left: calc(100% - 11px);
-  letter-spacing: -0.15em;
-  transform: translate(-6px, -50%);
-}
-.nav-link[aria-current]::before,
-.nav-link[aria-current]::after {
-  opacity: 1;
-  transform: translate(0, -50%);
-}
-@media (min-width: 1024px) {
-  .nav-link::before { right: calc(100% - 14px); }
-  .nav-link::after { left: calc(100% - 14px); }
-}
 
 /* ---------- Lettering: text drawn like the logo. --cap is the height of a capital. ---------- */
 .lettering {
@@ -176,11 +146,6 @@ body {
   width: calc(var(--cap) * var(--w));
   height: calc(var(--cap) * var(--deep));
   max-width: 100%;
-}
-.lt-open,
-.lt-slash,
-.lt-close {
-  color: rgb(var(--accent));
 }
 .lettering g g {
   transform-box: fill-box;
@@ -437,7 +402,7 @@ body {
   transform: translateY(-320px);
   transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 45ms);
 }
-.js .section-title .lettering g:nth-child(2) > g {
+.js .section-title .lettering g:first-child > g {
   transform: translateY(-320px) scaleX(-1);
 }
 .js .in:is(.section-title, .skill-row) .lettering g g {

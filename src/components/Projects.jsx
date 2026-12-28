@@ -113,7 +113,7 @@ export default function Projects() {
   return (
     <section id="projects" className="section">
       <h2 className="section-title reveal">
-        <Lettering code text="Projects" />
+        <Lettering text="Projects" />
       </h2>
       <p className="section-sub reveal">Built end to end</p>
       <p className="section-lead reveal">Full apps, from the React interface to the API and the database behind it. Click a project below to see its details.</p>
@@ -129,7 +129,7 @@ export default function Projects() {
         </div>
         <div className="panel bowl-r on-rose spot flex flex-col justify-center p-6 md:p-10">
           <h3>
-            <Lettering code text={featured.title} className="[--cap:min(9vw,44px)]" />
+            <Lettering text={featured.title} className="[--cap:min(9vw,44px)]" />
           </h3>
           <p className="mt-6 text-ink2">{featured.summary}</p>
           <ul className="mt-5 space-y-3 text-sm text-ink2">
@@ -156,7 +156,7 @@ export default function Projects() {
           >
             {p.images.length > 0 && <Shot src={p.images[0]} alt={`${p.title} screenshot`} className="mb-6" style={shotName(p.title)} />}
             <h3>
-              <Lettering code text={p.title} className="[--cap:24px]" />
+              <Lettering text={p.title} className="[--cap:24px]" />
             </h3>
             <p className="mt-4 text-ink2">{p.summary}</p>
             <div className="mt-5">

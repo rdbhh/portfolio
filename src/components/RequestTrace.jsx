@@ -43,7 +43,7 @@ export default function RequestTrace() {
   return (
     <section id="how" className="section on-slate">
       <h2 className="section-title reveal">
-        <Lettering code text="How I build" />
+        <Lettering text="How I build" />
       </h2>
       <p className="section-sub reveal">One request, every layer</p>
       <div className="mt-6 grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
