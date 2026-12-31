@@ -11,6 +11,7 @@ export const profile = {
   // Formspree form ID, e.g. 'xyzabcde' (from https://formspree.io/f/xyzabcde). Leave empty to use the email-app fallback.
   formspreeId: 'mwlbrooe',
   availability: 'Open to junior developer roles',
+  clientWork: 'Available for website projects',
   cvs: [
     { label: 'English', code: 'EN', file: '/cv/CV_Reda_Bouich_EN.pdf' },
     { label: 'Français', code: 'FR', file: '/cv/CV_Reda_Bouich_FR.pdf' },

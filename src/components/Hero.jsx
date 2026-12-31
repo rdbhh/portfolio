@@ -43,10 +43,16 @@ export default function Hero({ run }) {
       <div aria-hidden className="hero-shade" />
 
       <div className="hero-copy px-6 md:px-8 lg:px-[4vw]">
-        <p className="rise flex items-center gap-2.5 text-base text-ink">
-          <span className="live-dot" aria-hidden />
-          {profile.availability}
-        </p>
+        <div className="rise flex flex-wrap gap-x-7 gap-y-1.5 text-base text-ink">
+          <p className="flex items-center gap-2.5">
+            <span className="live-dot" aria-hidden />
+            {profile.availability}
+          </p>
+          <p className="flex items-center gap-2.5">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden />
+            {profile.clientWork}
+          </p>
+        </div>
 
         <h1 className="rise mt-3 text-[26px] font-semibold leading-[1.08] tracking-[-0.025em] md:text-[44px]" style={{ '--d': '80ms' }}>
           <span className="sr-only">{profile.name}, </span>
